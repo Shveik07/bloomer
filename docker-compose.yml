@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: bloomer-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+#    environment:
+#      MONGO_INITDB_ROOT_USERNAME: admin
+#      MONGO_INITDB_ROOT_PASSWORD: example
+#      MONGO_INITDB_DATABASE: bloomer
+
+  app:
+    build: .
+    container_name: bloomer-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongodb
+    environment:
+      # Подключение к MongoDB (используйте имя сервиса как хост)
+      DATABASE_URL: "mongodb://mongodb:27017/bloomer"
+      NEXTAUTH_URL: "http://localhost:3000"
+      NEXTAUTH_SECRET: "fnrbIm3+cjbDqQGXCFJH5qS1WYcZolV7Mg8T/cLdCk4="
+      # Если нужна интеграция со Square, добавьте соответствующие ключи
+      SQUARE_ACCESS_TOKEN: ""
+    volumes:
+      # Опционально: для разработки можно пробросить код
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+
+volumes:
+  mongo-data:
