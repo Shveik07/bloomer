@@ -333,7 +333,7 @@ export default function CustomersPage() {
                       {label: "Orders", value: customer.orderCount ?? 0},
                       {
                         label: "Spend",
-                        value: new Intl.NumberFormat("en-US", {
+                        value: new Intl.NumberFormat("ru-RU", {
                           style: "currency",
                           currency: defaultCurrency,
                         }).format(customer.spendAmount ?? 0),

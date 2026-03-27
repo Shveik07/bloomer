@@ -7,9 +7,11 @@ import Flower from "@/public/flower.png";
 import Image from "next/image";
 import Dashboard from "@/public/dashboard.png";
 import { useUser } from "@/context/AuthContext";
+import { useTranslation } from "react-i18next";
 
 export default function LandingPage() {
   const { user } = useUser();
+  const { t } = useTranslation();
 
   return (
     <div className="flex flex-col min-h-screen bg-gradient-to-b from-background to-secondary/20">
@@ -19,14 +21,14 @@ export default function LandingPage() {
           <Link href="/dashboard" className="w-full max-w-2xl mx-4">
             <div className="flex items-center justify-between px-6 py-2 rounded-full border border-orange-300 bg-orange-50 hover:bg-orange-100 transition-colors cursor-pointer">
               <span className="text-sm text-black">
-                Welcome back,{" "}
+                {t('landing.welcomeBack')}{" "}
                 <span className="font-medium text-black">
                   {user.firstName} {user.lastName}
                 </span>
               </span>
               <div className="flex items-center gap-2">
                 <p className="text-sm font-semibold text-black">
-                  Go to dashboard
+                  {t('landing.goToDashboard')}
                 </p>
                 <ArrowRight className="h-4 w-4 text-black" />
               </div>
@@ -37,8 +39,8 @@ export default function LandingPage() {
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="max-w-7xl mx-auto grid grid-cols-3 h-16 items-center px-4 md:px-8">
           <div className="flex items-center gap-2">
-            <Image src={Flower} alt="Flower" width="24" height="24" />
-            <span className="text-xl font-bold">Bloomer</span>
+            <Image src={Flower} alt={t('common.bloomer')} width="24" height="24" />
+            <span className="text-xl font-bold">{t('common.bloomer')}</span>
           </div>
 
           <nav className="hidden md:flex items-center gap-6 justify-center">
@@ -46,35 +48,35 @@ export default function LandingPage() {
               href="#pricing"
               className="text-sm font-medium hover:text-primary transition-colors"
             >
-              Pricing
+              {t('common.pricing')}
             </Link>
             <Link
               href=""
               className="text-sm font-medium hover:text-primary transition-colors"
             >
-              Features
+              {t('common.features')}
             </Link>
             <Link
               href=""
               className="text-sm font-medium hover:text-primary transition-colors"
             >
-              About
+              {t('common.about')}
             </Link>
             <Link
               href=""
               className="text-sm font-medium hover:text-primary transition-colors"
             >
-              Contact Us
+              {t('common.contactUs')}
             </Link>
           </nav>
 
           <div className="flex items-center gap-3 justify-end">
             {!user && (
               <Button asChild variant="ghost" className="cursor-pointer">
-                <Link href="/sign-in">Sign In</Link>
+                <Link href="/sign-in">{t('common.signIn')}</Link>
               </Button>
             )}
-            <Button className="cursor-pointer">Book a demo</Button>
+            <Button className="cursor-pointer">{t('common.bookDemo')}</Button>
           </div>
         </div>
       </header>
@@ -82,21 +84,16 @@ export default function LandingPage() {
       {/* Hero Section */}
       <section className="w-full px-4 md:px-8 pt-20 pb-16">
         <div className="max-w-xl mx-auto text-center space-y-8">
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
-            The <span className="text-red-400">Flower Shop</span> Platform That
-            Converts, Captures, & Keeps Members
-          </h1>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight" dangerouslySetInnerHTML={{ __html: t('landing.hero.title') }} />
 
           <p className="text-muted-foreground max-w-xl mx-auto">
-            Bloomer is the flower shop platform built to drive growth, manage
-            members, and market automatically. Stop managing broken tools and
-            paying 4% commission, and start dominating with one unified system.
+            {t('landing.hero.description')}
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
             <Button asChild size="lg">
               <Link href="/sign-up">
-                Upgrade to Bloomer
+                {t('landing.hero.upgradeButton')}
                 <ArrowRight />
               </Link>
             </Button>
@@ -225,11 +222,10 @@ export default function LandingPage() {
           {/* Section Header */}
           <div className="text-center space-y-4 mb-12">
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-              All the tools you need, one simple price.
+              {t('landing.pricing.title')}
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Experience the peace of mind that comes with having your flower
-              shop under control
+              {t('landing.pricing.subtitle')}
             </p>
           </div>
 
@@ -242,30 +238,29 @@ export default function LandingPage() {
               {/* Header */}
               <div className="mb-8 space-y-3">
                 <div className="inline-flex items-center gap-2 mb-2">
-                  <Image src={Flower} alt="Flower" width={32} height={32} />
+                  <Image src={Flower} alt={t('common.bloomer')} width={32} height={32} />
                   <h2 className="text-xl md:text-2xl font-bold">
-                    Bloomer Platform
+                    {t('landing.pricing.productName')}
                   </h2>
                 </div>
                 <p className="text-muted-foreground max-w-2xl">
-                  One simple package to give your shop everything it needs to
-                  increase revenue
+                  {t('landing.pricing.productDescription')}
                 </p>
               </div>
 
               {/* Pricing */}
               <div className="text-center mb-8 pb-8 border-b border-border/50">
                 <div className="flex items-baseline justify-center gap-2 mb-2">
-                  <span className="text-5xl md:text-6xl font-bold">$99</span>
-                  <span className="text-xl text-muted-foreground">/month</span>
+                  <span className="text-5xl md:text-6xl font-bold">{t('landing.pricing.price')}</span>
+                  <span className="text-xl text-muted-foreground">{t('landing.pricing.period')}</span>
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  per shop • billed monthly
+                  {t('landing.pricing.billing')}
                 </p>
                 <div className="mt-6">
                   <Button asChild size="lg" className="px-8">
                     <Link href="/sign-up">
-                      Get Started
+                      {t('common.getStarted')}
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
                   </Button>
@@ -275,25 +270,11 @@ export default function LandingPage() {
               {/* Features */}
               <div className="space-y-6">
                 <p className="text-center text-base font-semibold text-foreground">
-                  Everything you need to convert, capture, and connect with your
-                  members including:
+                  {t('landing.pricing.featuresTitle')}
                 </p>
 
                 <div className="grid md:grid-cols-2 gap-x-8 gap-y-4 max-w-3xl mx-auto">
-                  {[
-                    "Customer management system",
-                    "Order tracking & history",
-                    "Email marketing campaigns",
-                    "Real-time analytics & reports",
-                    "Mobile-friendly dashboard",
-                    "Payment processing",
-                    "Inventory management",
-                    "Lilli AI Agent assistant",
-                    "Voice agent for phone orders",
-                    "24/7 automated customer support",
-                    "Smart order routing",
-                    "Priority support & onboarding",
-                  ].map((feature, index) => (
+                  {(t('landing.pricing.features', { returnObjects: true }) as string[]).map((feature: string, index: number) => (
                     <div key={index} className="flex items-start gap-3">
                       <Check className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                       <span className="text-sm text-foreground font-medium">
@@ -313,64 +294,64 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto grid md:grid-cols-4 gap-8">
           <div className="space-y-4">
             <div className="flex items-center gap-2">
-              <Image src={Flower} alt="Bloomer" width={24} height={24} />
-              <span className="text-lg font-bold">Bloomer</span>
+              <Image src={Flower} alt={t('common.bloomer')} width={24} height={24} />
+              <span className="text-lg font-bold">{t('common.bloomer')}</span>
             </div>
             <p className="text-sm text-muted-foreground">
-              The all-in-one platform for modern flower shops.
+              {t('footer.tagline')}
             </p>
           </div>
           <div>
-            <h4 className="font-semibold mb-4">Product</h4>
+            <h4 className="font-semibold mb-4">{t('footer.product')}</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
                 <Link href="#" className="hover:text-primary">
-                  Features
+                  {t('footer.features')}
                 </Link>
               </li>
               <li>
                 <Link href="#" className="hover:text-primary">
-                  Pricing
+                  {t('footer.pricing')}
                 </Link>
               </li>
               <li>
                 <Link href="#" className="hover:text-primary">
-                  Integrations
+                  {t('footer.integrations')}
                 </Link>
               </li>
             </ul>
           </div>
           <div>
-            <h4 className="font-semibold mb-4">Company</h4>
+            <h4 className="font-semibold mb-4">{t('footer.company')}</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
                 <Link href="#" className="hover:text-primary">
-                  About Us
+                  {t('footer.aboutUs')}
                 </Link>
               </li>
               <li>
                 <Link href="#" className="hover:text-primary">
-                  Careers
+                  {t('footer.careers')}
                 </Link>
               </li>
               <li>
                 <Link href="#" className="hover:text-primary">
-                  Blog
+                  {t('footer.blog')}
                 </Link>
               </li>
             </ul>
           </div>
           <div>
-            <h4 className="font-semibold mb-4">Legal</h4>
+            <h4 className="font-semibold mb-4">{t('footer.legal')}</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
                 <Link href="/privacy" className="hover:text-primary">
-                  Privacy Policy
+                  {t('footer.privacyPolicy')}
                 </Link>
               </li>
               <li>
                 <Link href="/terms" className="hover:text-primary">
-                  Terms of Service
+                  {t('footer.termsOfService')}
                 </Link>
               </li>
             </ul>

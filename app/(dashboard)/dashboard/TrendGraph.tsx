@@ -40,7 +40,7 @@ const defaultData: TrendPoint[] = [
 ];
 
 function formatCurrency(n: number) {
-  return new Intl.NumberFormat(undefined, {
+  return new Intl.NumberFormat("ru-RU", {
     style: "currency",
     currency: "USD",
     maximumFractionDigits: 0,

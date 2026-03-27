@@ -28,6 +28,7 @@ import {
 import { Mail, Lock, User } from "lucide-react";
 import Image from "next/image";
 import Flower from "@/public/flower.png";
+import { useTranslation } from "react-i18next";
 
 const signUpSchema = z
   .object({
@@ -50,6 +51,7 @@ export default function SignUp() {
   const [success, setSuccess] = useState("");
 
   const router = useRouter();
+  const { t } = useTranslation();
 
   const form = useForm<SignUpFormValues>({
     resolver: zodResolver(signUpSchema),
@@ -127,16 +129,16 @@ export default function SignUp() {
             {/* Icon */}
             <div className="flex justify-center">
               <div className="w-16 h-16 rounded-2xl bg-background border border-border shadow-lg flex items-center justify-center">
-                <Image src={Flower} alt="Bloomer" width="32" height="32" />
+                <Image src={Flower} alt={t('common.bloomer')} width="32" height="32" />
               </div>
             </div>
 
             <div className="space-y-2">
               <CardTitle className="text-2xl font-bold">
-                Create an account
+                {t('signUp.title')}
               </CardTitle>
               <CardDescription className="text-base">
-                Sign up to start managing your flower shop
+                {t('signUp.description')}
               </CardDescription>
             </div>
           </CardHeader>
@@ -160,7 +162,7 @@ export default function SignUp() {
                             <Input
                               id="firstName"
                               type="text"
-                              placeholder="First name"
+                              placeholder={t('signUp.firstName')}
                               disabled={isLoading}
                               className="pl-11 h-12 bg-muted/50 border-border focus:bg-background transition-all"
                               {...field}
@@ -184,7 +186,7 @@ export default function SignUp() {
                             <Input
                               id="lastName"
                               type="text"
-                              placeholder="Last name"
+                              placeholder={t('signUp.lastName')}
                               disabled={isLoading}
                               className="pl-11 h-12 bg-muted/50 border-border focus:bg-background transition-all"
                               {...field}
@@ -210,7 +212,7 @@ export default function SignUp() {
                           <Input
                             id="email"
                             type="email"
-                            placeholder="Email"
+                            placeholder={t('signUp.email')}
                             disabled={isLoading}
                             className="pl-11 h-12 bg-muted/50 border-border focus:bg-background transition-all"
                             {...field}
@@ -235,7 +237,7 @@ export default function SignUp() {
                           <Input
                             id="password"
                             type="password"
-                            placeholder="Password"
+                            placeholder={t('signUp.password')}
                             disabled={isLoading}
                             className="pl-11 h-12 bg-muted/50 border-border focus:bg-background transition-all"
                             {...field}
@@ -260,7 +262,7 @@ export default function SignUp() {
                           <Input
                             id="confirmPassword"
                             type="password"
-                            placeholder="Confirm password"
+                            placeholder={t('signUp.confirmPassword')}
                             disabled={isLoading}
                             className="pl-11 h-12 bg-muted/50 border-border focus:bg-background transition-all"
                             {...field}
@@ -293,7 +295,7 @@ export default function SignUp() {
                   className="w-full h-12 bg-primary hover:bg-primary/90 text-primary-foreground font-medium text-base shadow-lg hover:shadow-xl transition-all"
                   disabled={isLoading}
                 >
-                  {isLoading ? "Creating account..." : "Get Started"}
+                  {isLoading ? t('signUp.creatingAccount') : t('signUp.submitButton')}
                 </Button>
               </form>
             </Form>
@@ -301,12 +303,12 @@ export default function SignUp() {
 
           <CardFooter className="flex flex-col items-center space-y-4 pt-2 pb-6">
             <p className="text-sm text-muted-foreground">
-              Already have an account?{" "}
+              {t('signUp.hasAccount')}{" "}
               <Link
                 href="/sign-in"
                 className="font-semibold text-foreground hover:text-primary hover:underline transition-colors"
               >
-                Sign in
+                {t('signUp.signIn')}
               </Link>
             </p>
           </CardFooter>

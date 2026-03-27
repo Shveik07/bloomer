@@ -27,7 +27,7 @@ interface TimezoneOption {
 function getUtcOffset(tz: string): string {
   try {
     const now = new Date();
-    const formatter = new Intl.DateTimeFormat("en-US", {
+    const formatter = new Intl.DateTimeFormat("ru-RU", {
       timeZone: tz,
       timeZoneName: "shortOffset",
     });

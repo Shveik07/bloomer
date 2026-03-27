@@ -29,6 +29,7 @@ import {
 import { Mail, Lock, LogIn } from "lucide-react";
 import Image from "next/image";
 import Flower from "@/public/flower.png";
+import { useTranslation } from "react-i18next";
 
 const signInSchema = z.object({
   email: z.string().email("Please enter a valid email address"),
@@ -42,6 +43,7 @@ export default function SignIn() {
   const [error, setError] = useState("");
 
   const router = useRouter();
+  const { t } = useTranslation();
 
   const form = useForm<SignInFormValues>({
     resolver: zodResolver(signInSchema),
@@ -115,16 +117,16 @@ export default function SignIn() {
             {/* Icon */}
             <div className="flex justify-center">
               <div className="w-16 h-16 rounded-2xl bg-background border border-border shadow-lg flex items-center justify-center">
-                <Image src={Flower} alt="Bloomer" width="32" height="32" />
+                <Image src={Flower} alt={t('common.bloomer')} width="32" height="32" />
               </div>
             </div>
 
             <div className="space-y-2">
               <CardTitle className="text-2xl font-bold">
-                Sign in with email
+                {t('signIn.title')}
               </CardTitle>
               <CardDescription className="text-base">
-                Access your dashboard and manage your business
+                {t('signIn.description')}
               </CardDescription>
             </div>
           </CardHeader>
@@ -147,7 +149,7 @@ export default function SignIn() {
                           <Input
                             id="email"
                             type="email"
-                            placeholder="Email"
+                            placeholder={t('signIn.email')}
                             disabled={isLoading}
                             className="pl-11 h-12 bg-muted/50 border-border focus:bg-background transition-all"
                             {...field}
@@ -172,7 +174,7 @@ export default function SignIn() {
                           <Input
                             id="password"
                             type="password"
-                            placeholder="Password"
+                            placeholder={t('signIn.password')}
                             disabled={isLoading}
                             className="pl-11 h-12 bg-muted/50 border-border focus:bg-background transition-all"
                             {...field}
@@ -191,7 +193,7 @@ export default function SignIn() {
                     href="/forgot-password"
                     className="text-sm text-muted-foreground hover:text-primary hover:underline transition-colors"
                   >
-                    Forgot password?
+                    {t('signIn.forgotPassword')}
                   </Link>
                 </div>
 
@@ -208,7 +210,7 @@ export default function SignIn() {
                   className="w-full h-12 bg-primary hover:bg-primary/90 text-primary-foreground font-medium text-base shadow-lg hover:shadow-xl transition-all"
                   disabled={isLoading}
                 >
-                  {isLoading ? "Signing in..." : "Get Started"}
+                  {isLoading ? t('signIn.signingIn') : t('signIn.submitButton')}
                 </Button>
               </form>
             </Form>
@@ -216,12 +218,12 @@ export default function SignIn() {
 
           <CardFooter className="flex flex-col items-center space-y-4 pt-2 pb-6">
             <p className="text-sm text-muted-foreground">
-              Don&apos;t have an account?{" "}
+              {t('signIn.noAccount')}{" "}
               <Link
                 href="/sign-up"
                 className="font-semibold text-foreground hover:text-primary hover:underline transition-colors"
               >
-                Sign up
+                {t('signIn.signUp')}
               </Link>
             </p>
           </CardFooter>

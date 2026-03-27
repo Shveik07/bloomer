@@ -3,6 +3,10 @@ FROM node:20-alpine AS base
 # Установка необходимых системных пакетов
 RUN apk add --no-cache libc6-compat
 
+ENV LANG ru_RU.UTF-8
+ENV LANGUAGE ru_RU:ru
+ENV LC_ALL ru_RU.UTF-8
+
 WORKDIR /app
 
 # Копирование файлов зависимостей

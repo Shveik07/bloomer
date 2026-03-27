@@ -17,12 +17,14 @@ import { toast } from "sonner";
 import { Shield } from "lucide-react";
 import Link from "next/link";
 import axios from "axios";
+import { useTranslation } from "react-i18next";
 
 export default function Verify2FA() {
   const [code, setCode] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [useBackupCode, setUseBackupCode] = useState(false);
   const router = useRouter();
+  const { t } = useTranslation();
 
   useEffect(() => {
     // Check if user should be on this page
@@ -119,17 +121,17 @@ export default function Verify2FA() {
             <Shield className="h-12 w-12 text-primary" />
           </div>
           <CardTitle className="text-2xl text-center">
-            Two-Factor Authentication
+            {t('verify2fa.title')}
           </CardTitle>
           <CardDescription className="text-center">
-            Enter the code from your authenticator app
+            {t('verify2fa.description')}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="code">
-                {useBackupCode ? "Backup Code" : "Authentication Code"}
+                {useBackupCode ? t('verify2fa.code') : t('verify2fa.code')}
               </Label>
               <Input
                 id="code"
@@ -150,7 +152,7 @@ export default function Verify2FA() {
             </div>
 
             <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading ? "Verifying..." : "Verify"}
+              {isLoading ? t('verify2fa.verifying') : t('verify2fa.verify')}
             </Button>
 
             <div className="text-center space-y-2">
@@ -164,10 +166,10 @@ export default function Verify2FA() {
                 disabled={isLoading}
               >
                 {useBackupCode
-                  ? "Use authenticator code instead"
-                  : "Use backup code instead"}
+                  ? t('verify2fa.useAuthenticatorCode')
+                  : t('verify2fa.useBackupCode')}
               </button>
-              
+
               <div>
                 <button
                   type="button"
@@ -175,7 +177,7 @@ export default function Verify2FA() {
                   className="text-sm text-muted-foreground hover:text-primary"
                   disabled={isLoading}
                 >
-                  Back to sign in
+                  {t('verify2fa.backToSignIn')}
                 </button>
               </div>
             </div>

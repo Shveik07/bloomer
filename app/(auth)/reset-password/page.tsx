@@ -27,6 +27,7 @@ import { Lock, Eye, EyeOff, Check, X } from "lucide-react";
 import Image from "next/image";
 import Flower from "@/public/flower.png";
 import axios from "axios";
+import { useTranslation } from "react-i18next";
 
 const resetPasswordSchema = z
   .object({
@@ -50,6 +51,7 @@ function ResetPasswordForm() {
 
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { t } = useTranslation();
 
   useEffect(() => {
     const tokenParam = searchParams.get("token");
@@ -135,14 +137,16 @@ function ResetPasswordForm() {
             {/* Icon */}
             <div className="flex justify-center">
               <div className="w-16 h-16 rounded-2xl bg-background border border-border shadow-lg flex items-center justify-center">
-                <Image src={Flower} alt="Bloomer" width="32" height="32" />
+                <Image src={Flower} alt={t('common.bloomer')} width="32" height="32" />
               </div>
             </div>
 
             <div className="space-y-2">
-              <CardTitle className="text-2xl font-bold">Reset Password</CardTitle>
+              <CardTitle className="text-2xl font-bold">
+                {t('resetPassword.title')}
+              </CardTitle>
               <CardDescription className="text-base">
-                Enter your new password below
+                {t('resetPassword.description')}
               </CardDescription>
             </div>
           </CardHeader>
@@ -151,7 +155,7 @@ function ResetPasswordForm() {
             {success ? (
               <div className="text-center p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
                 <p className="text-sm text-green-800 dark:text-green-200">
-                  Password has been reset successfully! Redirecting to sign in...
+                  {t('resetPassword.success')}
                 </p>
               </div>
             ) : error && !token ? (
@@ -161,7 +165,7 @@ function ResetPasswordForm() {
                   href="/forgot-password"
                   className="text-sm text-primary hover:underline mt-2 inline-block"
                 >
-                  Request a new reset link
+                  {t('forgotPassword.sendInstructions')}
                 </Link>
               </div>
             ) : (
@@ -182,7 +186,7 @@ function ResetPasswordForm() {
                             <Input
                               id="password"
                               type={showPassword ? "text" : "password"}
-                              placeholder="New Password"
+                              placeholder={t('resetPassword.password')}
                               disabled={isLoading}
                               className="pl-11 pr-10 h-12 bg-muted/50 border-border focus:bg-background transition-all"
                               {...field}
@@ -218,7 +222,7 @@ function ResetPasswordForm() {
                             <Input
                               id="confirmPassword"
                               type={showConfirmPassword ? "text" : "password"}
-                              placeholder="Confirm New Password"
+                              placeholder={t('resetPassword.confirmPassword')}
                               disabled={isLoading}
                               className="pl-11 pr-10 h-12 bg-muted/50 border-border focus:bg-background transition-all"
                               {...field}
@@ -285,7 +289,7 @@ function ResetPasswordForm() {
                     className="w-full h-12 bg-primary hover:bg-primary/90 text-primary-foreground font-medium text-base shadow-lg hover:shadow-xl transition-all"
                     disabled={isLoading}
                   >
-                    {isLoading ? "Resetting..." : "Reset Password"}
+                    {isLoading ? t('resetPassword.resetPassword') : t('resetPassword.resetPassword')}
                   </Button>
                 </form>
               </Form>
@@ -297,7 +301,7 @@ function ResetPasswordForm() {
               href="/sign-in"
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
-              Back to Sign In
+              {t('signIn.backToSignIn')}
             </Link>
           </CardFooter>
         </Card>

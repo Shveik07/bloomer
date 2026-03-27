@@ -3,6 +3,7 @@
 
 import { useMemo, useState, useEffect } from "react"
 import { Card, CardTitle, CardDescription } from "@/components/ui/card"
+import { t } from 'i18next';
 import { Button } from "@/components/ui/button"
 import {
   Plus,
@@ -830,8 +831,8 @@ export default function Forms() {
       {/* Top Panel */}
       <Card className="flex flex-row justify-between items-center p-6 bg-card">
         <div className="flex-1">
-          <CardTitle className="text-2xl font-bold">Forms</CardTitle>
-          <CardDescription>Create and share forms to collect valuable customer information</CardDescription>
+          <CardTitle className="text-2xl font-bold">{t("card.title")}</CardTitle>
+          <CardDescription>{t('header.FINAL_FIXED_Component_2_Info')}</CardDescription>
         </div>
 
         <Button
@@ -846,7 +847,7 @@ export default function Forms() {
         <AlertDialog open={exportOpen} onOpenChange={setExportOpen}>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Export Forms</AlertDialogTitle>
+              <AlertDialogTitle>{t("alert.title")}</AlertDialogTitle>
               <AlertDialogDescription>
                 Select export options below.
               </AlertDialogDescription>
@@ -949,8 +950,8 @@ export default function Forms() {
             <Button size="sm" className="absolute top-4 right-4" onClick={() => setModalOpen(false)}>
               <X className="w-4 h-4" />
             </Button>
-            <CardTitle>Create a New Form</CardTitle>
-            <CardDescription className="mb-4">Fill in the details for your new form</CardDescription>
+            <CardTitle>{t("card.title")}</CardTitle>
+            <CardDescription className="mb-4">{t("card.description")}</CardDescription>
 
             <form className="flex flex-col gap-4" onSubmit={handleCreateForm}>
               <div>
@@ -1209,8 +1210,8 @@ export default function Forms() {
               <X className="w-4 h-4" />
             </Button>
 
-            <CardTitle>Edit Form</CardTitle>
-            <CardDescription className="mb-4">Update the details for your form</CardDescription>
+            <CardTitle>{t("card.title")}</CardTitle>
+            <CardDescription className="mb-4">{t("card.description")}</CardDescription>
 
             <form
               className="flex flex-col gap-4"
@@ -1387,8 +1388,8 @@ export default function Forms() {
               <X className="w-4 h-4" />
             </Button>
 
-            <CardTitle>Share Form</CardTitle>
-            <CardDescription className="mb-4">Share your form using a link or directly with audiences</CardDescription>
+            <CardTitle>{t("card.title")}</CardTitle>
+            <CardDescription className="mb-4">{t("card.description")}</CardDescription>
 
             <div className="flex flex-col gap-4">
               {/* Copy URL */}
@@ -1468,8 +1469,8 @@ export default function Forms() {
               <X className="w-4 h-4" />
             </Button>
 
-            <CardTitle>Set Form Permissions</CardTitle>
-            <CardDescription className="mb-4">
+            <CardTitle>{t("card.title")}</CardTitle>
+            <CardDescription className="mb-4">{t("card.description")}
               Choose which audiences can access this form
               <br /><br />
               After setting permissions, update the form to save
@@ -1534,9 +1535,9 @@ export default function Forms() {
               <X className="w-4 h-4" />
             </Button>
 
-            <CardTitle className="text-3xl font-bold mb-2">{previewForm.title}</CardTitle>
+            <CardTitle className="text-3xl font-bold mb-2">{t("card.title")}</CardTitle>
             {previewForm.description && (
-              <CardDescription className="text-lg mb-4">
+              <CardDescription className="text-lg mb-4">{t("card.description")}
                 {previewForm.description}
               </CardDescription>
             )}
@@ -1589,7 +1590,7 @@ export default function Forms() {
                   )}
                 </div>
               ))}
-              {/* Submit Button */}
+              {/* Submit Button t("button.label") */}
               <Button type="submit" className="mt-4 self-end">
                 Submit
               </Button>
@@ -1612,7 +1613,7 @@ export default function Forms() {
                 Close
               </Button>
 
-              <CardTitle>Submissions for {selectedForm.title}</CardTitle>
+              <CardTitle>Submissions for {t("card.title")}</CardTitle>
               {selectedForm.description && (
                 <p className="mt-2 text-sm text-muted-foreground">{selectedForm.description}</p>
               )}
@@ -1751,7 +1752,7 @@ export default function Forms() {
                 Close
               </Button>
 
-              <CardTitle>Statistics for {statsForm.title}</CardTitle>
+              <CardTitle>Statistics for {t("card.title")}</CardTitle>
               {statsForm.description && (
                 <p className="mt-2 text-sm text-muted-foreground">{statsForm.description}</p>
               )}

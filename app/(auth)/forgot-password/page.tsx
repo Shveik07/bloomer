@@ -27,6 +27,7 @@ import { Mail, ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import Flower from "@/public/flower.png";
 import axios from "axios";
+import { useTranslation } from "react-i18next";
 
 const forgotPasswordSchema = z.object({
   email: z.string().email("Please enter a valid email address"),
@@ -41,6 +42,7 @@ export default function ForgotPassword() {
   const [devResetUrl, setDevResetUrl] = useState<string | null>(null);
 
   const router = useRouter();
+  const { t } = useTranslation();
 
   const form = useForm<ForgotPasswordFormValues>({
     resolver: zodResolver(forgotPasswordSchema),
@@ -103,17 +105,16 @@ export default function ForgotPassword() {
             {/* Icon */}
             <div className="flex justify-center">
               <div className="w-16 h-16 rounded-2xl bg-background border border-border shadow-lg flex items-center justify-center">
-                <Image src={Flower} alt="Bloomer" width="32" height="32" />
+                <Image src={Flower} alt={t('common.bloomer')} width="32" height="32" />
               </div>
             </div>
 
             <div className="space-y-2">
               <CardTitle className="text-2xl font-bold">
-                Forgot Password?
+                {t('forgotPassword.title')}
               </CardTitle>
               <CardDescription className="text-base">
-                Enter your email address and we&apos;ll send you a link to reset your
-                password
+                {t('forgotPassword.description')}
               </CardDescription>
             </div>
           </CardHeader>
@@ -123,8 +124,7 @@ export default function ForgotPassword() {
               <div className="space-y-4">
                 <div className="text-center p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
                   <p className="text-sm text-green-800 dark:text-green-200">
-                    If an account exists with this email, a password reset link
-                    has been sent. Please check your inbox.
+                    {t('forgotPassword.success')}
                   </p>
                 </div>
                 {devResetUrl && (
@@ -145,7 +145,7 @@ export default function ForgotPassword() {
                   className="w-full h-12"
                   variant="outline"
                 >
-                  Back to Sign In
+                  {t('signIn.backToSignIn')}
                 </Button>
               </div>
             ) : (
@@ -166,7 +166,7 @@ export default function ForgotPassword() {
                             <Input
                               id="email"
                               type="email"
-                              placeholder="Email"
+                              placeholder={t('forgotPassword.email')}
                               disabled={isLoading}
                               className="pl-11 h-12 bg-muted/50 border-border focus:bg-background transition-all"
                               {...field}
@@ -192,7 +192,7 @@ export default function ForgotPassword() {
                     className="w-full h-12 bg-primary hover:bg-primary/90 text-primary-foreground font-medium text-base shadow-lg hover:shadow-xl transition-all"
                     disabled={isLoading}
                   >
-                    {isLoading ? "Sending..." : "Send Reset Link"}
+                    {isLoading ? t('forgotPassword.sendInstructions') : t('forgotPassword.sendInstructions')}
                   </Button>
                 </form>
               </Form>
@@ -205,7 +205,7 @@ export default function ForgotPassword() {
               className="text-sm text-muted-foreground hover:text-foreground flex items-center gap-2 transition-colors"
             >
               <ArrowLeft className="h-4 w-4" />
-              Back to Sign In
+              {t('forgotPassword.backToSignIn')}
             </Link>
           </CardFooter>
         </Card>
