@@ -1,19 +1,23 @@
 version: '3.8'
 
 services:
-  mongodb:
-    image: mongo:7
-    container_name: bloomer-mongo
+  postgres:
+    image: postgres:15-alpine
+    container_name: bloomer-postgres
     restart: unless-stopped
     ports:
-      - "27017:27017"
+      - "5432:5432"
     volumes:
-      - mongo-data:/data/db
-    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
-#    environment:
-#      MONGO_INITDB_ROOT_USERNAME: admin
-#      MONGO_INITDB_ROOT_PASSWORD: example
-#      MONGO_INITDB_DATABASE: bloomer
+      - postgres-data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: bloomer
+      POSTGRES_PASSWORD: bloomer_password
+      POSTGRES_DB: bloomer
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bloomer -d bloomer"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
   app:
     build: .
@@ -22,19 +26,17 @@ services:
     ports:
       - "3000:3000"
     depends_on:
-      - mongodb
+      postgres:
+        condition: service_healthy
     environment:
-      # Подключение к MongoDB (используйте имя сервиса как хост)
-      DATABASE_URL: "mongodb://mongodb:27017/bloomer"
+      DATABASE_URL: "postgresql://bloomer:bloomer_password@postgres:5432/bloomer"
       NEXTAUTH_URL: "http://localhost:3000"
       NEXTAUTH_SECRET: "fnrbIm3+cjbDqQGXCFJH5qS1WYcZolV7Mg8T/cLdCk4="
-      # Если нужна интеграция со Square, добавьте соответствующие ключи
       SQUARE_ACCESS_TOKEN: ""
     volumes:
-      # Опционально: для разработки можно пробросить код
       - .:/app
       - /app/node_modules
       - /app/.next
 
 volumes:
-  mongo-data:
+  postgres-data:

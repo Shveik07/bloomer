@@ -1,5 +1,5 @@
 datasource db {
-  provider = "mongodb"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -8,7 +8,7 @@ generator client {
 }
 
 model Coupon {
-  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  id          Int      @id @default(autoincrement())
   codeName    String   @unique
   description String?
   discount    Float
@@ -16,14 +16,14 @@ model Coupon {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  userId String @db.ObjectId
+  userId Int
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   automations Automation[]
 }
 
 model User {
-  id        String  @id @default(auto()) @map("_id") @db.ObjectId
+  id        Int  @id @default(autoincrement())
   firstName String?
   lastName  String?
   email     String  @unique
@@ -38,7 +38,7 @@ model User {
   postal    String?
   phone     String?
   emailNotificationsEnabled Boolean @default(true)
-  lowStockNotificationsEnabled Boolean @default(true) 
+  lowStockNotificationsEnabled Boolean @default(true)
   timezone                  String?
   defaultCurrency           String  @default("USD")
 
@@ -66,8 +66,8 @@ model User {
 }
 
 model Shop {
-  id      String @id @default(auto()) @map("_id") @db.ObjectId
-  userId  String @db.ObjectId
+  id      Int @id @default(autoincrement())
+  userId  Int
   name    String
   phone   String
   email   String
@@ -89,7 +89,7 @@ model Shop {
 }
 
 model Customer {
-  id             String    @id @default(auto()) @map("_id") @db.ObjectId
+  id             Int    @id @default(autoincrement())
   firstName      String
   lastName       String
   email          String    @unique
@@ -110,7 +110,7 @@ model Customer {
   updatedAt DateTime @updatedAt
   unsubscribedAt DateTime?
 
-  shopId String @db.ObjectId
+  shopId Int
   shop   Shop   @relation(fields: [shopId], references: [id], onDelete: Cascade)
 
   campaignRecipients CampaignRecipient[]
@@ -121,19 +121,19 @@ model Customer {
 }
 
 model Order {
-  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  id         Int   @id @default(autoincrement())
   status      OrderStatus
   totalAmount Float       @default(0)
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
 
-  customerId String?   @db.ObjectId
+  customerId Int?
   customer   Customer? @relation(fields: [customerId], references: [id], onDelete: Cascade)
-  userId        String @db.ObjectId
+  userId        Int
   user          User   @relation(fields: [userId], references: [id], onDelete: Cascade)
-  shopId        String? @db.ObjectId
+  shopId        Int?
   shop          Shop?   @relation(fields: [shopId], references: [id], onDelete: Cascade)
-  
+
   orderItems       OrderItem[]
 }
 
@@ -146,25 +146,25 @@ enum OrderStatus {
 }
 
 model OrderItem {
-  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  id         Int   @id @default(autoincrement())
   quantity   Int
   availableQty Int    @default(0)
   neededQty    Int    @default(0)
   unitPrice  Float
   subPrice   Float
-  
+
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
-  orderId    String   @db.ObjectId
+  orderId    Int
   order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
 
-  productId   String   @db.ObjectId
+  productId   Int
   product     Product  @relation(fields: [productId], references: [id], onDelete: Restrict)
 }
 
 model Address {
-  id      String  @id @default(auto()) @map("_id") @db.ObjectId
+  id      Int  @id @default(autoincrement())
   line1   String
   line2   String?
   city    String
@@ -173,11 +173,11 @@ model Address {
   country String
 
   customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
-  customerId String   @db.ObjectId
+  customerId Int
 }
 
 model Campaign {
-  id           String @id @default(auto()) @map("_id") @db.ObjectId
+  id           Int @id @default(autoincrement())
   campaignName String
   subject      String
   emailBody    String
@@ -186,7 +186,7 @@ model Campaign {
   status String @default("Draft")
 
   // Target audience type: All, VIP, New, Potential, Newsletter, Custom
-  audienceId String? @db.ObjectId
+  audienceId Int?
   audience   Audience? @relation(fields: [audienceId], references: [id], onDelete: SetNull)
 
   // For scheduled campaigns
@@ -197,17 +197,17 @@ model Campaign {
   updatedAt DateTime @updatedAt
 
   // Relations
-  userId String @db.ObjectId
+  userId Int
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  shopId String @db.ObjectId
+  shopId Int
   shop   Shop   @relation(fields: [shopId], references: [id], onDelete: Cascade)
 
   recipients CampaignRecipient[]
 }
 
 model CampaignRecipient {
-  id String @id @default(auto()) @map("_id") @db.ObjectId
+  id Int @id @default(autoincrement())
 
   // Email delivery status: Pending, Sent, Failed, Opened, Clicked
   status    String    @default("Pending")
@@ -218,17 +218,17 @@ model CampaignRecipient {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  campaignId String   @db.ObjectId
+  campaignId Int
   campaign   Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
 
-  customerId String   @db.ObjectId
+  customerId Int
   customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
 
   @@unique([campaignId, customerId])
 }
 
 model Product {
-  id                String   @id @default(auto()) @map("_id") @db.ObjectId
+  id                Int   @id @default(autoincrement())
   name              String
   description       String?
   category          String   @default("General")
@@ -246,7 +246,7 @@ model Product {
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
 
-  shopId String @db.ObjectId
+  shopId Int
   shop   Shop   @relation(fields: [shopId], references: [id], onDelete: Cascade)
 
   inventoryMovements InventoryMovement[]
@@ -256,7 +256,7 @@ model Product {
 }
 
 model InventoryMovement {
-  id                String   @id @default(auto()) @map("_id") @db.ObjectId
+  id                Int   @id @default(autoincrement())
   type              String // Type: "purchase", "sale", "adjustment", "waste", "return"
   quantity          Int // Positive for additions, negative for removals
   previousInventory Int
@@ -265,9 +265,9 @@ model InventoryMovement {
   referenceId       String? // Link to order/purchase if applicable
   notes             String?
   createdAt         DateTime @default(now())
-  productId         String   @db.ObjectId
+  productId         Int
   product           Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
-  shopId            String   @db.ObjectId
+  shopId            Int
   shop              Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
 }
 
@@ -283,7 +283,7 @@ enum AudienceType {
 }
 
 model Audience {
-  id          String         @id @default(auto()) @map("_id") @db.ObjectId
+  id          Int         @id @default(autoincrement())
   name        String
   description String?
   status      AudienceStatus @default(draft)
@@ -299,22 +299,22 @@ model Audience {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  shopId String @db.ObjectId
+  shopId Int
   shop   Shop   @relation(fields: [shopId], references: [id], onDelete: Cascade)
 
-  userId String @db.ObjectId
+  userId Int
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   campaigns Campaign[]
   automations Automation[]
 
-  formId      String? @db.ObjectId
+  formId      Int?
   form        Form?   @relation(fields: [formId], references: [id], onDelete: Cascade, name: "FormAudiences")
 }
 
 model SquareIntegration {
-  id           String   @id @default(auto()) @map("_id") @db.ObjectId
-  userId       String   @unique @db.ObjectId
+  id           Int   @id @default(autoincrement())
+  userId       Int   @unique
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   merchantId   String
   accessToken  String
@@ -326,8 +326,8 @@ model SquareIntegration {
 }
 
 model EmailIntegration {
-  id            String   @id @default(auto()) @map("_id") @db.ObjectId
-  userId        String   @db.ObjectId
+  id            Int   @id @default(autoincrement())
+  userId        Int
   user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   platform      String   // "gmail" or "outlook"
   email         String   // The connected email address
@@ -342,23 +342,23 @@ model EmailIntegration {
 }
 
 model Event {
-  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  id            Int   @id @default(autoincrement())
   title         String?
   notes         String?
   start         DateTime
   end           DateTime
-  
+
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
-  userId        String @db.ObjectId
+  userId        Int
   user          User   @relation(fields: [userId], references: [id], onDelete: Cascade)
-  shopId        String? @db.ObjectId
+  shopId        Int?
   shop          Shop?   @relation(fields: [shopId], references: [id], onDelete: Cascade)
 }
 
 model Automation {
-  id              String  @id @default(auto()) @map("_id") @db.ObjectId
+  id              Int  @id @default(autoincrement())
   name            String
   description     String?
   category        String  // "lifecycle", "marketing", "transactional"
@@ -378,11 +378,11 @@ model Automation {
   targetDay   Int?      // 1-31 (like birthDay)
 
   // Coupon link
-  couponId String? @db.ObjectId
+  couponId Int?
   coupon   Coupon? @relation(fields: [couponId], references: [id])
 
   // Audience link (optional - filters which customers receive the automation)
-  audienceId String?   @db.ObjectId
+  audienceId Int?
   audience   Audience? @relation(fields: [audienceId], references: [id])
 
   // Tracking
@@ -391,7 +391,7 @@ model Automation {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  shopId String @db.ObjectId
+  shopId Int
   shop   Shop   @relation(fields: [shopId], references: [id], onDelete: Cascade)
 
   // Automation run history
@@ -399,10 +399,10 @@ model Automation {
 }
 
 model AutomationRun {
-  id           String   @id @default(auto()) @map("_id") @db.ObjectId
-  automationId String   @db.ObjectId
+  id           Int   @id @default(autoincrement())
+  automationId Int
   automation   Automation @relation(fields: [automationId], references: [id], onDelete: Cascade)
-  customerId   String   @db.ObjectId
+  customerId   Int
   status       String   // "sent", "failed", "skipped"
   errorMessage String?
   createdAt    DateTime @default(now())
@@ -412,25 +412,25 @@ model AutomationRun {
 }
 
 model Form {
-  id          String    @id @default(auto()) @map("_id") @db.ObjectId
+  id          Int    @id @default(autoincrement())
   title       String
-  description String?  
+  description String?
   status      String    // "active" | "template" | "custom"
   access      String    // "public" | "verified"
-  questions   Json      
+  questions   Json
   views       Int       @default(0)
   submissions Int       @default(0)
   conversions Int       @default(0)
   updatedAt   DateTime  @updatedAt
 
   submissionsList Submission[] @relation("FormSubmissions")
-  audiences   Audience[] @relation("FormAudiences") 
+  audiences   Audience[] @relation("FormAudiences")
 }
 
 
 model Submission {
-  id        String   @id @default(auto()) @map("_id") @db.ObjectId
-  formId    String   @db.ObjectId
+  id        Int   @id @default(autoincrement())
+  formId    Int
   createdAt DateTime @default(now())
 
   form Form @relation(fields: [formId], references: [id], name: "FormSubmissions", onDelete: Cascade)
@@ -439,8 +439,8 @@ model Submission {
 }
 
 model SubmissionAnswer {
-  id           String   @id @default(auto()) @map("_id") @db.ObjectId
-  submissionId String @db.ObjectId
+  id           Int   @id @default(autoincrement())
+  submissionId Int
   questionId   String
   answer       Json
 
@@ -451,19 +451,20 @@ model SubmissionAnswer {
 }
 
 model ScheduledEmail {
-  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  id         Int   @id @default(autoincrement())
   userEmail  String
-  productId  String
+  productId  Int
   shopName   String
   sendAt     DateTime
   sent       Boolean  @default(false)
   product    Product  @relation(fields: [productId], references: [id])
   createdAt  DateTime @default(now())
 }
+
 model AuditLog {
-  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  id         Int   @id @default(autoincrement())
   action     String   // e.g. USER_LOGIN, CUSTOMER_CREATE, ORDER_STATUS_CHANGE, SHOP_DISCONNECT
-  userId     String   @db.ObjectId
+  userId     Int
   user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   targetId   String?  // ID of the entity acted upon
   targetType String?  // e.g. "Customer", "Order", "Shop"
