@@ -10,32 +10,12 @@ import { useUser } from "@/context/AuthContext";
 import { useTranslation } from "react-i18next";
 
 export default function LandingPage() {
-  const { user } = useUser();
+  const { user, isLoading } = useUser();
   const { t } = useTranslation();
 
   return (
     <div className="flex flex-col min-h-screen bg-gradient-to-b from-background to-secondary/20">
       {/* Header */}
-      {user && (
-        <div className="w-full flex justify-center py-4">
-          <Link href="/dashboard" className="w-full max-w-2xl mx-4">
-            <div className="flex items-center justify-between px-6 py-2 rounded-full border border-orange-300 bg-orange-50 hover:bg-orange-100 transition-colors cursor-pointer">
-              <span className="text-sm text-black">
-                {t('landing.welcomeBack')}{" "}
-                <span className="font-medium text-black">
-                  {user.firstName} {user.lastName}
-                </span>
-              </span>
-              <div className="flex items-center gap-2">
-                <p className="text-sm font-semibold text-black">
-                  {t('landing.goToDashboard')}
-                </p>
-                <ArrowRight className="h-4 w-4 text-black" />
-              </div>
-            </div>
-          </Link>
-        </div>
-      )}
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="max-w-7xl mx-auto grid grid-cols-3 h-16 items-center px-4 md:px-8">
           <div className="flex items-center gap-2">
@@ -71,10 +51,14 @@ export default function LandingPage() {
           </nav>
 
           <div className="flex items-center gap-3 justify-end">
-            {!user && (
-              <Button asChild variant="ghost" className="cursor-pointer">
-                <Link href="/sign-in">{t('common.signIn')}</Link>
-              </Button>
+            {user ? (
+              <Link href="/dashboard" className="text-sm font-medium hover:text-primary transition-colors cursor-pointer">
+                {t('landing.goToDashboard')}
+              </Link>
+            ) : (
+              <a href="/sign-in" className="text-sm font-medium hover:text-primary transition-colors cursor-pointer pointer-events-auto">
+                {t('common.signIn')}
+              </a>
             )}
             <Button className="cursor-pointer">{t('common.bookDemo')}</Button>
           </div>

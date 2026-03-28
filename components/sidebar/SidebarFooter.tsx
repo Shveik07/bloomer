@@ -106,10 +106,10 @@ export default function UserFooter({
             {/* No User Info */}
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-muted-foreground">
-                Not signed in
+                Не авторизован
               </p>
               <p className="text-xs text-muted-foreground">
-                Please sign in to continue
+                Пожалуйста, войдите чтобы продолжить
               </p>
             </div>
           </div>

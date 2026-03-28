@@ -36,105 +36,105 @@ export default function Sidebar({isOpen = false, onClose}: SidebarProps) {
 
   const menuList = [
     {
-      group: "Overview",
+      group: "Обзор",
       items: [
         {
           link: "/dashboard",
           icon: <LayoutDashboard />,
-          text: "Dashboard",
+          text: "Панель управления",
           hidden: false,
         },
         {
           link: "/calendar",
           icon: <Calendar />,
-          text: "Calendar",
+          text: "Календарь",
           hidden: false,
         },
         {
           link: "/inbox",
           icon: <MessageSquare />,
-          text: "Inbox",
+          text: "Входящие",
           hidden: false,
         },
         {
           link: "/customers",
           icon: <UsersRound />,
-          text: "Customers",
+          text: "Клиенты",
           hidden: false,
         },
       ],
     },
     {
-      group: "Marketing",
+      group: "Маркетинг",
       items: [
         {
           link: "/automations",
           icon: <Zap />,
-          text: "Automations",
+          text: "Автоматизации",
           hidden: false,
         },
         {
           link: "/audiences",
           icon: <Funnel />,
-          text: "Audiences",
+          text: "Аудитории",
           hidden: false,
         },
         {
           link: "/contact",
           icon: <NotebookTabs />,
-          text: "Contact Lists",
+          text: "Контакты",
           hidden: false,
         },
         {
           link: "/forms",
           icon: <BookText />,
-          text: "Forms",
+          text: "Формы",
           hidden: false,
         },
         {
           link: "/broadcasts",
           icon: <Send />,
-          text: "Broadcasts",
+          text: "Рассылки",
           hidden: false,
         },
       ],
     },
     {
-      group: "Sales",
+      group: "Продажи",
       items: [
         {
           link: "/orders",
           icon: <ShoppingBag />,
-          text: "Online Orders",
+          text: "Заказы",
           hidden: false,
         },
         {
           link: "/deliveries",
           icon: <Route />,
-          text: "Deliveries",
+          text: "Доставки",
           hidden: false,
         },
         {
           link: "/storefront",
           icon: <Store />,
-          text: "Storefront",
+          text: "Витрина",
           hidden: false,
         },
         {
           link: "/coupons",
           icon: <Ticket />,
-          text: "Coupons",
+          text: "Купоны",
           hidden: false,
         },
       ],
     },
     {
-      group: "Configure",
+      group: "Настройки",
       items: [
         {
           link: "/settings",
           icon: <Settings />,
-          text: "Settings",
+          text: "Настройки",
           hidden: false,
         },
       ],

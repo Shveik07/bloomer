@@ -48,7 +48,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
           <div className="relative w-full">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
-              placeholder="Search..."
+              placeholder="Поиск..."
               className="pl-10 w-full h-8 text-xs"
             />
           </div>

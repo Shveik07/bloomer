@@ -80,33 +80,33 @@ export default async function DashboardPage() {
     <main className="space-y-4 sm:space-y-6 w-full max-w-full overflow-x-hidden">
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 w-full">
         <MetricCard
-          title="Total Revenue"
+          title="Общий доход"
           value={squareData ? formatCurrency(totalRevenue) : "--"}
           changePct={revenueChange}
           icon={DollarSign}
         />
         <MetricCard
-          title="Orders"
+          title="Заказы"
           value={squareData ? totalOrders : "--"}
           changePct={ordersChange}
           icon={ShoppingBag}
         />
         <MetricCard
-          title="Customers"
+          title="Клиенты"
           value={customerData ? totalCustomers.toLocaleString() : "--"}
           changePct={customersChange}
           icon={Users}
         />
         <MetricCard
-          title="Inventory Items"
+          title="Товары"
           value={String(inventoryProducts.length)}
           changePct={lowStockCount + outOfStockCount > 0 ? -1 : undefined}
           changeLabel={
             lowStockCount + outOfStockCount > 0
-              ? `${lowStockCount + outOfStockCount} need attention`
+              ? `${lowStockCount + outOfStockCount} требуют внимания`
               : undefined
           }
-          caption="from last month"
+          caption="за последний месяц"
           icon={Package}
         />
       </section>

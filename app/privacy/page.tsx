@@ -4,9 +4,9 @@ import Flower from "@/public/flower.png";
 import { LEGAL_CONTACT } from "@/lib/legal-contact";
 
 export const metadata = {
-  title: "Privacy Policy | Bloomer",
+  title: "Политика конфиденциальности | Bloomer",
   description:
-    "Bloomer privacy policy – how we collect, use, and protect your data.",
+    "Политика конфиденциальности Bloomer — как мы собираем, используем и защищаем ваши данные.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -22,171 +22,171 @@ export default function PrivacyPolicyPage() {
             href="/"
             className="text-sm text-muted-foreground hover:text-primary transition-colors"
           >
-            ← Back to home
+            ← Вернуться на главную
           </Link>
         </div>
       </header>
 
       <main className="flex-1 max-w-4xl mx-auto w-full px-4 md:px-8 py-12">
-        <h1 className="text-3xl font-bold mb-2">Privacy Policy</h1>
+        <h1 className="text-3xl font-bold mb-2">Политика конфиденциальности</h1>
         <p className="text-muted-foreground text-sm mb-10">
-          Last updated: February 1, 2025
+          Последнее обновление: 1 февраля 2025
         </p>
 
         <div className="prose prose-neutral dark:prose-invert max-w-none space-y-8 text-sm">
           <section>
             <h2 className="text-xl font-semibold mb-3">
-              1. Introduction
+              1. Введение
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              Bloomer (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) operates gobloomer.com
-              and provides an all-in-one platform for flower shops. This Privacy
-              Policy explains how we collect, use, disclose, and safeguard your
-              information when you use our services.
+              Bloomer («мы», «наш» или «нас») управляет gobloomer.com
+              и предоставляет универсальную платформу для цветочных магазинов. Эта Политика
+              конфиденциальности объясняет, как мы собираем, используем, раскрываем и защищаем вашу
+              информацию при использовании наших услуг.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold mb-3">
-              2. Information We Collect
+              2. Информация, которую мы собираем
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-3">
-              We may collect:
+              Мы можем собирать:
             </p>
             <ul className="list-disc pl-6 text-muted-foreground space-y-1">
               <li>
-                <strong className="text-foreground">Account information:</strong>{" "}
-                Name, email address, password, and business details you provide
-                when signing up.
+                <strong className="text-foreground">Информация об аккаунте:</strong>{" "}
+                Имя, адрес электронной почты, пароль и данные бизнеса, которые вы предоставляете
+                при регистрации.
               </li>
               <li>
-                <strong className="text-foreground">Business data:</strong>{" "}
-                Customer lists, orders, delivery information, and marketing data
-                you add to the platform.
+                <strong className="text-foreground">Данные бизнеса:</strong>{" "}
+                Списки клиентов, заказы, информация о доставке и маркетинговые данные
+                которые вы добавляете на платформу.
               </li>
               <li>
-                <strong className="text-foreground">Payment information:</strong>{" "}
-                Billing details processed through our payment provider; we do not
-                store full payment card numbers.
+                <strong className="text-foreground">Платежная информация:</strong>{" "}
+                Платежные данные, обрабатываемые через нашего платежного провайдера; мы не храним
+                полные номера платежных карт.
               </li>
               <li>
-                <strong className="text-foreground">Usage data:</strong>{" "}
-                How you use our services, including IP address, device info, and
-                log data.
+                <strong className="text-foreground">Данные об использовании:</strong>{" "}
+                Как вы используете наши услуги, включая IP-адрес, информацию об устройстве и
+                данные журнала.
               </li>
               <li>
-                <strong className="text-foreground">Authentication data:</strong>{" "}
-                When you sign in with Google or other providers, we receive basic
-                profile information (name, email) from them.
+                <strong className="text-foreground">Данные аутентификации:</strong>{" "}
+                Когда вы входите через Google или других провайдеров, мы получаем от них основную
+                информацию профиля (имя, электронная почта).
               </li>
             </ul>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold mb-3">
-              3. How We Use Your Information
+              3. Как мы используем вашу информацию
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              We use your information to provide and improve our services,
-              process orders, send transactional emails (e.g., password resets),
-              support marketing automations, comply with legal obligations, and
-              protect our platform and users.
+              Мы используем вашу информацию для предоставления и улучшения наших услуг,
+              обработки заказов, отправки транзакционных писем (например, сброс пароля),
+              поддержки маркетинговых автоматизаций, соблюдения юридических обязательств и
+              защиты нашей платформы и пользователей.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold mb-3">
-              4. Third-Party Services
+              4. Сторонние сервисы
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-3">
-              We use third-party services that may process your data:
+              Мы используем сторонние сервисы, которые могут обрабатывать ваши данные:
             </p>
             <ul className="list-disc pl-6 text-muted-foreground space-y-1">
               <li>
-                <strong className="text-foreground">Authentication:</strong>{" "}
-                NextAuth (session management) and OAuth providers (e.g., Google).
+                <strong className="text-foreground">Аутентификация:</strong>{" "}
+                NextAuth (управление сессиями) и OAuth-провайдеры (например, Google).
               </li>
               <li>
-                <strong className="text-foreground">Email:</strong> Resend for
-                transactional and marketing emails.
+                <strong className="text-foreground">Электронная почта:</strong>{" "}
+                Resend для транзакционных и маркетинговых писем.
               </li>
               <li>
-                <strong className="text-foreground">Payment processing:</strong>{" "}
-                Square and/or other payment providers you connect.
+                <strong className="text-foreground">Обработка платежей:</strong>{" "}
+                Square и/или другие платежные провайдеры, которые вы подключаете.
               </li>
               <li>
-                <strong className="text-foreground">Hosting:</strong> Vercel,
-                MongoDB, and other infrastructure providers.
+                <strong className="text-foreground">Хостинг:</strong>{" "}
+                Vercel, MongoDB и другие инфраструктурные провайдеры.
               </li>
             </ul>
             <p className="text-muted-foreground leading-relaxed mt-3">
-              These providers have their own privacy policies governing their use
-              of data.
+              У этих провайдеров есть собственные политики конфиденциальности, регулирующие использование
+              данных.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold mb-3">
-              5. Data Security
+              5. Безопасность данных
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              We use industry-standard measures to protect your data, including
-              encryption in transit (HTTPS) and secure authentication. Passwords
-              are hashed and never stored in plain text.
+              Мы используем стандартные отраслевые меры для защиты ваших данных, включая
+              шифрование при передаче (HTTPS) и безопасную аутентификацию. Пароли
+              хешируются и никогда не хранятся в открытом виде.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold mb-3">
-              6. Your Rights
+              6. Ваши права
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              Depending on your location, you may have rights to access, correct,
-              delete, or export your personal data. You can manage account
-              information in your dashboard. For requests we cannot fulfill
-              there, contact us at the email below.
+              В зависимости от вашего местоположения у вас могут быть права на доступ, исправление,
+              удаление или экспорт ваших персональных данных. Вы можете управлять информацией
+              аккаунта в своей панели управления. Для запросов, которые мы не можем выполнить,
+              свяжитесь с нами по указанному ниже адресу электронной почты.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold mb-3">
-              7. Cookies and Similar Technologies
+              7. Файлы cookie и аналогичные технологии
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              We use cookies and similar technologies for authentication,
-              session management, and analytics. You can control cookie
-              preferences through your browser settings.
+              Мы используем файлы cookie и аналогичные технологии для аутентификации,
+              управления сессиями и аналитики. Вы можете контролировать настройки файлов cookie
+              через настройки браузера.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold mb-3">
-              8. Children&apos;s Privacy
+              8. Конфиденциальность детей
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              Our services are not intended for anyone under 16. We do not
-              knowingly collect information from children.
+              Наши услуги не предназначены для лиц младше 16 лет. Мы сознательно
+              не собираем информацию от детей.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold mb-3">
-              9. Changes to This Policy
+              9. Изменения в этой политике
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              We may update this Privacy Policy from time to time. We will notify
-              you of material changes by posting the updated policy on this page
-              and updating the &quot;Last updated&quot; date.
+              Мы можем время от времени обновлять эту Политику конфиденциальности. Мы уведомим
+              вас о существенных изменениях, разместив обновленную политику на этой странице
+              и обновив дату «Последнее обновление».
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold mb-3">
-              10. Contact Us
+              10. Свяжитесь с нами
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              For questions about this Privacy Policy or our data practices,
-              contact us at{" "}
+              По вопросам об этой Политике конфиденциальности или наших практиках работы с данными,
+              свяжитесь с нами по адресу{" "}
               <a
                 href={`mailto:${LEGAL_CONTACT.privacyEmail}`}
                 className="text-primary hover:underline"
@@ -203,7 +203,7 @@ export default function PrivacyPolicyPage() {
             href="/"
             className="text-sm text-muted-foreground hover:text-primary transition-colors"
           >
-            ← Return to Bloomer
+            ← Вернуться на Bloomer
           </Link>
         </div>
       </main>
@@ -216,10 +216,10 @@ export default function PrivacyPolicyPage() {
           </div>
           <div className="flex gap-6">
             <Link href="/privacy" className="hover:text-primary transition-colors">
-              Privacy Policy
+              Политика конфиденциальности
             </Link>
             <Link href="/terms" className="hover:text-primary transition-colors">
-              Terms of Service
+              Условия использования
             </Link>
           </div>
         </div>

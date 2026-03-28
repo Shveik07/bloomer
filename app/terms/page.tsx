@@ -4,9 +4,9 @@ import Flower from "@/public/flower.png";
 import { LEGAL_CONTACT } from "@/lib/legal-contact";
 
 export const metadata = {
-  title: "Terms of Service | Bloomer",
+  title: "Условия использования | Bloomer",
   description:
-    "Bloomer terms of service – rules and guidelines for using our platform.",
+    "Условия использования Bloomer — правила и рекомендации по использованию нашей платформы.",
 };
 
 export default function TermsOfServicePage() {
@@ -22,163 +22,160 @@ export default function TermsOfServicePage() {
             href="/"
             className="text-sm text-muted-foreground hover:text-primary transition-colors"
           >
-            ← Back to home
+            ← Вернуться на главную
           </Link>
         </div>
       </header>
 
       <main className="flex-1 max-w-4xl mx-auto w-full px-4 md:px-8 py-12">
-        <h1 className="text-3xl font-bold mb-2">Terms of Service</h1>
+        <h1 className="text-3xl font-bold mb-2">Условия использования</h1>
         <p className="text-muted-foreground text-sm mb-10">
-          Last updated: February 1, 2025
+          Последнее обновление: 1 февраля 2025
         </p>
 
         <div className="prose prose-neutral dark:prose-invert max-w-none space-y-8 text-sm">
           <section>
             <h2 className="text-xl font-semibold mb-3">
-              1. Agreement to Terms
+              1. Соглашение с условиями
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              By accessing or using Bloomer (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) at
-              gobloomer.com, you agree to be bound by these Terms of Service. If
-              you do not agree, do not use our services.
+              Получая доступ к Bloomer («мы», «наш» или «нас») на gobloomer.com или используя его,
+              вы соглашаетесь соблюдать эти Условия использования. Если вы не согласны, не используйте
+              наши услуги.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold mb-3">
-              2. Description of Service
+              2. Описание сервиса
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              Bloomer provides an all-in-one platform for flower shops to manage
-              orders, customers, deliveries, marketing, and related operations.
-              We reserve the right to modify, suspend, or discontinue any part of
-              the service at any time.
+              Bloomer предоставляет универсальную платформу для цветочных магазинов для управления
+              заказами, клиентами, доставками, маркетингом и связанными операциями. Мы оставляем за
+              собой право изменять, приостанавливать или прекращать работу любой части сервиса в
+              любое время.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold mb-3">
-              3. Account Registration and Responsibility
+              3. Регистрация аккаунта и ответственность
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              You must provide accurate information when creating an account and
-              keep it up to date. You are responsible for all activity under
-              your account and for maintaining the confidentiality of your
-              password. You must notify us promptly of any unauthorized access.
+              Вы должны предоставить точную информацию при создании аккаунта и поддерживать ее в
+              актуальном состоянии. Вы несете ответственность за все действия под вашим аккаунтом и
+              за сохранение конфиденциальности вашего пароля. Вы должны немедленно уведомить нас о
+              любом несанкционированном доступе.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold mb-3">
-              4. Acceptable Use
+              4. Приемлемое использование
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-3">
-              You agree not to:
+              Вы соглашаетесь не:
             </p>
             <ul className="list-disc pl-6 text-muted-foreground space-y-1">
-              <li>Violate any applicable laws or regulations</li>
-              <li>Infringe on others&apos; intellectual property or rights</li>
-              <li>Transmit malware, spam, or harmful content</li>
-              <li>Attempt to gain unauthorized access to our systems or others&apos; accounts</li>
-              <li>Use the service for any fraudulent or illegal purpose</li>
-              <li>Interfere with or disrupt the service or its infrastructure</li>
+              <li>Нарушать любые применимые законы или нормативные акты</li>
+              <li>Нарушать интеллектуальную собственность или права других лиц</li>
+              <li>Передавать вредоносное ПО, спам или вредный контент</li>
+              <li>Пытаться получить несанкционированный доступ к нашим системам или аккаунтам других лиц</li>
+              <li>Использовать сервис в любых мошеннических или незаконных целях</li>
+              <li>Вмешиваться в работу сервиса или его инфраструктуры или нарушать ее</li>
             </ul>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold mb-3">
-              5. Fees and Payment
+              5. Сборы и оплата
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              Paid plans are billed according to the pricing in effect at the
-              time of subscription. Fees are non-refundable except as required
-              by law or as stated in our refund policy. We may change pricing
-              with notice; continued use after changes constitutes acceptance.
+              Оплата платных тарифов производится согласно ценам, действующим на момент подписки.
+              Сборы не возвращаются, за исключением случаев, требуемых законом или указанных в нашей
+              политике возврата. Мы можем изменять цены с уведомлением; продолжение использования
+              после изменений означает принятие.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold mb-3">
-              6. Intellectual Property
+              6. Интеллектуальная собственность
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              Bloomer and its content, features, and functionality are owned by
-              us and protected by copyright and other intellectual property
-              laws. You may not copy, modify, or create derivative works without
-              our written permission. You retain ownership of content you upload;
-              you grant us a license to use it to provide the service.
+              Bloomer и его контент, функции и функциональность принадлежат нам и защищены авторским
+              правом и другими законами об интеллектуальной собственности. Вы не можете копировать,
+              изменять или создавать производные работы без нашего письменного разрешения. Вы
+              сохраняете право собственности на загружаемый контент; вы предоставляете нам лицензию
+              на его использование для предоставления сервиса.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold mb-3">
-              7. Disclaimer of Warranties
+              7. Отказ от гарантий
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              The service is provided &quot;as is&quot; and &quot;as available.&quot; We disclaim
-              all warranties, express or implied, including merchantability,
-              fitness for a particular purpose, and non-infringement. We do not
-              warrant that the service will be uninterrupted or error-free.
+              Сервис предоставляется «как есть» и «как доступно». Мы отказываемся от всех гарантий,
+              явных или подразумеваемых, включая товарность, пригодность для определенной цели и
+              ненарушение прав. Мы не гарантируем, что сервис будет бесперебойным или безошибочным.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold mb-3">
-              8. Limitation of Liability
+              8. Ограничение ответственности
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              To the maximum extent permitted by law, Bloomer and its affiliates
-              shall not be liable for any indirect, incidental, special,
-              consequential, or punitive damages, or any loss of profits, data,
-              or goodwill, arising from your use of the service. Our total
-              liability shall not exceed the amount you paid us in the twelve
-              months prior to the claim.
+              В максимальной степени, разрешенной законом, Bloomer и его аффилированные лица не несут
+              ответственности за любые косвенные, случайные, специальные, последующие или штрафные
+              убытки, или любую упущенную выгоду, данные или гудвил, возникающие в результате
+              использования вами сервиса. Наша общая ответственность не превышает сумму, которую вы
+              заплатили нам в течение двенадцати месяцев до предъявления претензии.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold mb-3">
-              9. Termination
+              9. Прекращение
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              We may suspend or terminate your account at any time for violation
-              of these terms or for any other reason. You may cancel your account
-              at any time through your settings. Upon termination, your right to
-              use the service ceases. Provisions that by their nature should
-              survive will remain in effect.
+              Мы можем приостановить или прекратить действие вашего аккаунта в любое время за
+              нарушение этих условий или по любой другой причине. Вы можете закрыть свой аккаунт в
+              любое время через настройки. После прекращения действия ваше право на использование
+              сервиса прекращается. Положения, которые по своей природе должны оставаться в силе,
+              остаются в силе.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold mb-3">
-              10. Changes to Terms
+              10. Изменения условий
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              We may update these Terms of Service from time to time. We will
-              notify you of material changes by posting the updated terms on
-              this page and updating the &quot;Last updated&quot; date. Your continued
-              use after changes constitutes acceptance. If you do not agree, you
-              must stop using the service.
+              Мы можем время от времени обновлять эти Условия использования. Мы уведомим вас о
+              существенных изменениях, разместив обновленные условия на этой странице и обновив
+              дату «Последнее обновление». Продолжение использования после изменений означает
+              принятие. Если вы не согласны, вы должны прекратить использование сервиса.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold mb-3">
-              11. Governing Law
+              11. Применимое право
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              These terms are governed by the laws of the United States. Any
-              disputes shall be resolved in the courts of competent jurisdiction.
+              Эти условия регулируются законами Соединенных Штатов. Любые споры должны быть разрешены
+              в судах компетентной юрисдикции.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold mb-3">
-              12. Contact
+              12. Свяжитесь с нами
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              For questions about these Terms of Service, contact us at{" "}
+              По вопросам об этих Условиях использования свяжитесь с нами по адресу{" "}
               <a
                 href={`mailto:${LEGAL_CONTACT.legalEmail}`}
                 className="text-primary hover:underline"
@@ -195,7 +192,7 @@ export default function TermsOfServicePage() {
             href="/"
             className="text-sm text-muted-foreground hover:text-primary transition-colors"
           >
-            ← Return to Bloomer
+            ← Вернуться на Bloomer
           </Link>
         </div>
       </main>
@@ -208,10 +205,10 @@ export default function TermsOfServicePage() {
           </div>
           <div className="flex gap-6">
             <Link href="/privacy" className="hover:text-primary transition-colors">
-              Privacy Policy
+              Политика конфиденциальности
             </Link>
             <Link href="/terms" className="hover:text-primary transition-colors">
-              Terms of Service
+              Условия использования
             </Link>
           </div>
         </div>
