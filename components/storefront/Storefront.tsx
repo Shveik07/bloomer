@@ -65,7 +65,7 @@ export default function StorefrontTable({ products }: StorefrontTableProps) {
         });
     }, [products, stockFilter]);
 
-    const handleDelete = async (productId: string) => {
+    const handleDelete = async (productId: number) => {
         setIsDeleting(true);
         try {
             const res = await fetch(`/api/products/${productId}`, {

@@ -8,7 +8,8 @@ export async function GET(
   _req: NextRequest,
   {params}: {params: Promise<{orderId: string}>},
 ) {
-  const {orderId} = await params;
+  const {orderId: orderIdStr} = await params;
+  const orderId = Number(orderIdStr);
 
   try {
     const user = await getCurrentUser();
@@ -26,7 +27,7 @@ export async function GET(
     if (activeShopId) {
       shop = await db.shop.findFirst({
         where: {
-          id: activeShopId,
+          id: Number(activeShopId),
           userId: user.id, // Security: ensure shop belongs to authenticated user
         },
       });
@@ -92,7 +93,8 @@ export async function PATCH(
   req: NextRequest,
   {params}: {params: Promise<{orderId: string}>},
 ) {
-  const {orderId} = await params;
+  const {orderId: orderIdStr} = await params;
+  const orderId = Number(orderIdStr);
 
   try {
     const user = await getCurrentUser();
@@ -109,7 +111,7 @@ export async function PATCH(
     if (activeShopId) {
       shop = await db.shop.findFirst({
         where: {
-          id: activeShopId,
+          id: Number(activeShopId),
           userId: user.id,
         },
       });
@@ -178,7 +180,8 @@ export async function DELETE(
   _req: NextRequest,
   {params}: {params: Promise<{orderId: string}>},
 ) {
-  const {orderId} = await params;
+  const {orderId: orderIdStr} = await params;
+  const orderId = Number(orderIdStr);
 
   try {
     const user = await getCurrentUser();
@@ -194,7 +197,7 @@ export async function DELETE(
     if (activeShopId) {
       shop = await db.shop.findFirst({
         where: {
-          id: activeShopId,
+          id: Number(activeShopId),
           userId: user.id,
         },
       });

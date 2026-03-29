@@ -20,7 +20,8 @@ export async function GET(
   // params = { audienceId: "abc123" }
   { params }: { params: Promise<{ audienceId: string }> },
 ) {
-  const { audienceId } = await params;
+  const { audienceId: audienceIdStr } = await params;
+  const audienceId = Number(audienceIdStr);
 
   try {
     const user = await getCurrentUser();
@@ -38,7 +39,7 @@ export async function GET(
     if (activeShopId) {
       shop = await db.shop.findFirst({
         where: {
-          id: activeShopId,
+          id: Number(activeShopId),
           userId: user.id, // Security: ensure shop belongs to authenticated user
         },
       });
@@ -67,7 +68,7 @@ export async function GET(
     // }
 
     const audience = await db.audience.findFirst({
-      where: { id: audienceId, userId: user.id, shopId: shop.id },
+      where: { id: Number(audienceId), userId: user.id, shopId: shop.id },
     });
 
     if (!audience) {
@@ -191,7 +192,8 @@ export async function PUT(
   req: NextRequest,
   { params }: { params: Promise<{ audienceId: string }> },
 ) {
-  const { audienceId } = await params;
+  const { audienceId: audienceIdStr } = await params;
+  const audienceId = Number(audienceIdStr);
 
   try {
     const user = await getCurrentUser();
@@ -209,7 +211,7 @@ export async function PUT(
     if (activeShopId) {
       shop = await db.shop.findFirst({
         where: {
-          id: activeShopId,
+          id: Number(activeShopId),
           userId: user.id, // Security: ensure shop belongs to authenticated user
         },
       });
@@ -230,7 +232,7 @@ export async function PUT(
     }
 
     const existing = await db.audience.findFirst({
-      where: { id: audienceId, userId: user.id, shopId: shop.id },
+      where: { id: Number(audienceId), userId: user.id, shopId: shop.id },
     });
 
     if (!existing) {
@@ -240,7 +242,7 @@ export async function PUT(
     const body = await req.json();
 
     const updateAudience = await db.audience.update({
-      where: { id: audienceId },
+      where: { id: Number(audienceId) },
       data: {
         name: body.name,
         description: body.description,

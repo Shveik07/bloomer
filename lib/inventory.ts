@@ -8,7 +8,7 @@ import { getCurrentUser } from "@/actions/getCurrentUser";
 import { cookies } from "next/headers";
 
 export type InventoryProduct = {
-  id: string;
+  id: number;
   name: string;
   quantity: number;
   lowInventoryAlert: number;
@@ -41,7 +41,7 @@ export async function getProductsForDashboard(): Promise<{
   let shop;
   if (activeShopId) {
     shop = await db.shop.findFirst({
-      where: { id: activeShopId, userId: user.id },
+      where: { id: Number(activeShopId), userId: user.id },
     });
   }
   if (!shop) {

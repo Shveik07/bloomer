@@ -25,7 +25,7 @@ export async function GET() {
 
     // Verify shop belongs to user
     const shop = await db.shop.findFirst({
-      where: { id: activeShopId, userId: user.id },
+      where: { id: Number(activeShopId), userId: user.id },
     });
 
     if (!shop) {
@@ -34,7 +34,7 @@ export async function GET() {
 
     // Fetch automations for this shop with audience data
     const automations = await db.automation.findMany({
-      where: { shopId: activeShopId },
+      where: { shopId: Number(activeShopId) },
       orderBy: { createdAt: "desc" },
       include: {
         audience: {
@@ -78,7 +78,7 @@ export async function POST(req: Request) {
 
     // Verify shop belongs to user
     const shop = await db.shop.findFirst({
-      where: { id: activeShopId, userId: user.id },
+      where: { id: Number(activeShopId), userId: user.id },
     });
 
     if (!shop) {
@@ -125,7 +125,7 @@ export async function POST(req: Request) {
         couponId: couponId || null,
         audienceId: audienceId || null,
         status: status || "active",
-        shopId: activeShopId,
+        shopId: Number(activeShopId),
       },
       include: {
         audience: {

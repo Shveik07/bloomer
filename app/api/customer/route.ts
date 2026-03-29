@@ -22,7 +22,7 @@ export async function GET() {
     if (activeShopId) {
       shop = await db.shop.findFirst({
         where: {
-          id: activeShopId,
+          id: Number(activeShopId),
           userId: user.id, // Security: ensure shop belongs to authenticated user
         },
       });
@@ -71,7 +71,7 @@ export async function DELETE(req: Request) {
     if (activeShopId) {
       shop = await db.shop.findFirst({
         where: {
-          id: activeShopId,
+          id: Number(activeShopId),
           userId: user.id, // Security: ensure shop belongs to authenticated user
         },
       });
@@ -138,7 +138,7 @@ export async function PUT(req: Request) {
     if (activeShopId) {
       shop = await db.shop.findFirst({
         where: {
-          id: activeShopId,
+          id: Number(activeShopId),
           userId: user.id, // Security: ensure shop belongs to authenticated user
         },
       });
@@ -243,7 +243,7 @@ export async function POST(req: Request) {
     if (activeShopId) {
       shop = await db.shop.findFirst({
         where: {
-          id: activeShopId,
+          id: Number(activeShopId),
           userId: user.id, // Security: ensure shop belongs to authenticated user
         },
       });
@@ -307,7 +307,7 @@ export async function POST(req: Request) {
     await createAuditLog({
       action: "CUSTOMER_CREATE",
       userId: user.id,
-      targetId: newCustomer.id,
+      targetId: String(newCustomer.id),
       targetType: "Customer",
       metadata: {
         email: newCustomer.email,

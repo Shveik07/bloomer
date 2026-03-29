@@ -34,7 +34,7 @@ import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 
 type AudienceData = {
-  id: string;
+  id: number;
   name: string;
   description: string;
   customerCount?: number;
@@ -45,12 +45,12 @@ type AudienceData = {
   engagementRate?: number;
   type: "custom" | "predefined";
   field?: string;
-  customerIds: string[];
+  customerIds: number[];
   customers?: CustomerData[];
 };
 
 type CustomerData = {
-  id: string;
+  id: number;
   firstName: string;
   lastName: string;
   email: string;
@@ -121,7 +121,7 @@ export default function Audiences() {
   const [maxError, setMaxError] = useState("");
 
   const [deleteMode, setDeleteMode] = useState(false);
-  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [selectedIds, setSelectedIds] = useState<number[]>([]);
 
   const [exportOpen, setExportOpen] = useState(false);
   const [exportSummary, setExportSummary] = useState(true);
@@ -275,7 +275,7 @@ export default function Audiences() {
     setSelectedIds([]);
   };
 
-  const toggleSelect = (id: string) => {
+  const toggleSelect = (id: number) => {
     if (selectedIds.includes(id)) {
       setSelectedIds(selectedIds.filter((sid) => sid !== id));
     } else {

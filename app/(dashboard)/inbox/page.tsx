@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, Suspense } from "react";
+import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -47,6 +48,7 @@ type IntegrationStatus = {
 };
 
 function InboxContent() {
+  const { t } = useTranslation();
   const searchParams = useSearchParams();
   const router = useRouter();
   const [platform, setPlatform] = useState<EmailPlatform>(null);
@@ -78,14 +80,14 @@ function InboxContent() {
     const error = searchParams.get('error');
     
     if (connected) {
-      toast.success('Gmail connected successfully!');
+      toast.success(t('inbox.connectedSuccess'));
       checkConnectionStatus();
       // Clean up URL
       router.replace('/inbox');
     }
-    
+
     if (error) {
-      toast.error(`Connection failed: ${error}`);
+      toast.error(t('inbox.connectionFailed'));
       router.replace('/inbox');
     }
   }, [searchParams, router]);
@@ -114,7 +116,7 @@ function InboxContent() {
         setEmails(loadMore ? (prev) => [...prev, ...newEmails] : newEmails);
       } catch (error: unknown) {
         const err = axios.isAxiosError(error) ? error : null;
-        toast.error(err?.response?.data?.error || "Failed to fetch emails");
+        toast.error(err?.response?.data?.error || t('inbox.fetchEmailsError'));
         console.error("Fetch emails error:", error);
       } finally {
         setLoadingEmails(false);
@@ -146,7 +148,7 @@ function InboxContent() {
       const err = axios.isAxiosError(error) ? error : null;
       const msg = err?.response?.data?.error || err?.message;
       if (err?.response?.status === 503 && typeof msg === 'string' && msg.includes('prisma generate')) {
-        toast.error('Database setup needed: stop the dev server, run "npx prisma generate", then restart.');
+        toast.error(t('inbox.databaseSetupNeeded'));
       } else {
         console.error('Failed to check connection status:', error);
       }
@@ -161,7 +163,7 @@ function InboxContent() {
       const response = await axios.get("/api/inbox/oauth/gmail");
       const { authUrl } = response.data;
       if (!authUrl) {
-        toast.error("No redirect URL received. Check Gmail OAuth configuration.");
+        toast.error(t('inbox.noRedirectUrl'));
         return;
       }
       window.location.href = authUrl;
@@ -169,7 +171,7 @@ function InboxContent() {
       const msg =
         axios.isAxiosError(error) && error.response?.data?.error
           ? error.response.data.error
-          : "Failed to start Gmail connection. Check that GOOGLE_CLIENT_ID is set.";
+          : t('inbox.oauthStartError');
       toast.error(msg);
       console.error("[Inbox] Gmail OAuth start error:", error);
     } finally {
@@ -189,10 +191,10 @@ function InboxContent() {
         prev.map((e) => (e.id === email.id ? updated : e))
       );
       if (selectedEmail?.id === email.id) setSelectedEmail(updated);
-      toast.success(email.starred ? "Removed from favorites" : "Added to favorites");
+      toast.success(email.starred ? t('inbox.removedFromFavorites') : t('inbox.addedToFavorites'));
     } catch (error: unknown) {
       const err = axios.isAxiosError(error) ? error : null;
-      toast.error(err?.response?.data?.error || "Failed to update favorite");
+      toast.error(err?.response?.data?.error || t('inbox.updateFavoriteError'));
     } finally {
       setActionLoading(null);
     }
@@ -208,10 +210,10 @@ function InboxContent() {
       const updated = { ...email, archived: !email.archived };
       setEmails((prev) => prev.filter((e) => e.id !== email.id));
       if (selectedEmail?.id === email.id) setSelectedEmail(null);
-      toast.success(email.archived ? "Restored to inbox" : "Archived");
+      toast.success(email.archived ? t('inbox.restoredToInbox') : t('inbox.archived'));
     } catch (error: unknown) {
       const err = axios.isAxiosError(error) ? error : null;
-      toast.error(err?.response?.data?.error || "Failed to archive");
+      toast.error(err?.response?.data?.error || t('inbox.archiveError'));
     } finally {
       setActionLoading(null);
     }
@@ -229,10 +231,10 @@ function InboxContent() {
       await axios.post(`/api/inbox/emails/${emailToDelete.id}/delete`);
       setEmails((prev) => prev.filter((e) => e.id !== emailToDelete.id));
       if (selectedEmail?.id === emailToDelete.id) setSelectedEmail(null);
-      toast.success("Email moved to trash");
+      toast.success(t('inbox.emailMovedToTrash'));
     } catch (error: unknown) {
       const err = axios.isAxiosError(error) ? error : null;
-      toast.error(err?.response?.data?.error || "Failed to delete");
+      toast.error(err?.response?.data?.error || t('inbox.deleteError'));
     } finally {
       setActionLoading(null);
       setDeleteDialogOpen(false);
@@ -242,16 +244,16 @@ function InboxContent() {
 
   const handleDisconnect = async () => {
     if (!platform) return;
-    
+
     try {
       await axios.post('/api/inbox/disconnect', { platform: 'gmail' });
-      toast.success('Gmail disconnected');
+      toast.success(t('inbox.gmailDisconnected'));
       setPlatform(null);
       setEmails([]);
       setSelectedEmail(null);
       await checkConnectionStatus();
     } catch (error: any) {
-      toast.error('Failed to disconnect');
+      toast.error(t('inbox.disconnectError'));
     }
   };
 
@@ -307,15 +309,15 @@ function InboxContent() {
       {/* Page Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold">Inbox</h1>
+          <h1 className="text-3xl font-bold">{t('inbox.title')}</h1>
           <p className="text-muted-foreground mt-2">
-            Manage your email communications
+            {t('inbox.description')}
           </p>
         </div>
         {connectedPlatform && (
           <Badge variant="default">
             <span className="text-sm">
-              Gmail Connected
+              {t('inbox.gmailConnected')}
               {integrationStatus.gmail?.email && ` - ${integrationStatus.gmail.email}`}
             </span>
           </Badge>
@@ -326,9 +328,9 @@ function InboxContent() {
       {!connectedPlatform && (
         <Card>
           <CardHeader>
-            <CardTitle>Connect Your Email</CardTitle>
+            <CardTitle>{t('inbox.connectYourEmail')}</CardTitle>
             <CardDescription>
-              Choose your email platform to sync your inbox. You&apos;ll be redirected to sign in securely.
+              {t('inbox.connectYourEmailDesc')}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -343,7 +345,7 @@ function InboxContent() {
                 </div>
                 <h3 className="text-lg font-semibold mb-2">Gmail</h3>
                 <p className="text-sm text-muted-foreground text-center">
-                  Connect your Gmail account securely
+                  {t('inbox.connectGmailDesc')}
                 </p>
               </button>
             </div>
@@ -363,7 +365,7 @@ function InboxContent() {
                   <div className="relative flex-1">
                     <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
-                      placeholder="Search emails..."
+                      placeholder={t('inbox.searchEmails')}
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       className="pl-10"
@@ -375,7 +377,7 @@ function InboxContent() {
                     onClick={() => fetchEmails(connectedPlatform, undefined, false)}
                   >
                     <Filter className="h-4 w-4 mr-2" />
-                    Refresh
+                    {t('inbox.refresh')}
                   </Button>
                 </div>
               </CardContent>
@@ -386,10 +388,10 @@ function InboxContent() {
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-lg">
-                    {view === "inbox" ? "Inbox" : view === "starred" ? "Starred" : "Archived"}
+                    {view === "inbox" ? t('inbox.inbox') : view === "starred" ? t('inbox.starred') : t('inbox.archived')}
                   </CardTitle>
                   {view === "inbox" && unreadCount > 0 && (
-                    <Badge variant="default">{unreadCount} unread</Badge>
+                    <Badge variant="default">{unreadCount} {t('inbox.unread')}</Badge>
                   )}
                 </div>
               </CardHeader>
@@ -397,14 +399,14 @@ function InboxContent() {
                 {loadingEmails ? (
                   <div className="p-8 text-center">
                     <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4" />
-                    <p className="text-muted-foreground">Loading emails...</p>
+                    <p className="text-muted-foreground">{t('inbox.loadingEmails')}</p>
                   </div>
                 ) : (
                   <div className="divide-y divide-border">
                     {filteredEmails.length === 0 ? (
                       <div className="p-8 text-center text-muted-foreground">
                         <MailOpen className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                        <p>No emails found</p>
+                        <p>{t('inbox.noEmailsFound')}</p>
                       </div>
                     ) : (
                       filteredEmails.map((email) => (
@@ -434,7 +436,7 @@ function InboxContent() {
                                   {email.from}
                                 </p>
                                 {email.important && (
-                                  <Badge variant="danger" className="text-xs">Important</Badge>
+                                  <Badge variant="danger" className="text-xs">{t('inbox.important')}</Badge>
                                 )}
                               </div>
                               <p className={clsx(
@@ -511,7 +513,7 @@ function InboxContent() {
                       {isLoadingMore ? (
                         <Loader2 className="h-4 w-4 animate-spin mr-2" />
                       ) : null}
-                      Load more
+                      {t('inbox.loadMore')}
                     </Button>
                   </div>
                 )}
@@ -600,7 +602,7 @@ function InboxContent() {
               <Card>
                 <CardContent className="p-8 text-center text-muted-foreground">
                   <MailOpen className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                  <p>Select an email to view</p>
+                  <p>{t('inbox.selectEmailToView')}</p>
                 </CardContent>
               </Card>
             )}
@@ -608,12 +610,12 @@ function InboxContent() {
             {/* Quick Actions */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg">Quick Actions</CardTitle>
+                <CardTitle className="text-lg">{t('inbox.quickActions')}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
                 <Button variant="outline" className="w-full justify-start" size="sm">
                   <Send className="h-4 w-4 mr-2" />
-                  Compose Email
+                  {t('inbox.composeEmail')}
                 </Button>
                 <Button
                   variant={view === "inbox" ? "default" : "outline"}
@@ -622,7 +624,7 @@ function InboxContent() {
                   onClick={() => setView("inbox")}
                 >
                   <InboxIcon className="h-4 w-4 mr-2" />
-                  Inbox ({unreadCount})
+                  {t('inbox.inbox')} ({unreadCount})
                 </Button>
                 <Button
                   variant={view === "starred" ? "default" : "outline"}
@@ -631,7 +633,7 @@ function InboxContent() {
                   onClick={() => setView("starred")}
                 >
                   <Star className="h-4 w-4 mr-2" />
-                  Starred
+                  {t('inbox.starred')}
                 </Button>
                 <Button
                   variant={view === "archived" ? "default" : "outline"}
@@ -640,7 +642,7 @@ function InboxContent() {
                   onClick={() => setView("archived")}
                 >
                   <Archive className="h-4 w-4 mr-2" />
-                  Archived
+                  {t('inbox.archived')}
                 </Button>
               </CardContent>
             </Card>

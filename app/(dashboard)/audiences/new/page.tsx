@@ -2,8 +2,19 @@
 
 import AudienceForm from "@/components/audiences/AudienceForm";
 
-const emptyAudience = {
-  id: "",
+const emptyAudience: {
+  id: number;
+  name: string;
+  description: string;
+  customerCount: number;
+  campaignsSent: number;
+  growthRate: number;
+  lastCampaign: string;
+  status: "active" | "inactive" | "draft";
+  engagementRate: number;
+  type: "custom" | "predefined";
+} = {
+  id: 0,
   name: "",
   description: "",
   customerCount: 0,
@@ -13,7 +24,7 @@ const emptyAudience = {
   status: "draft",
   engagementRate: 0,
   type: "custom",
-} as const;
+};
 
 export default function NewAudiencePage() {
   return <AudienceForm mode="create" initialData={emptyAudience} />;

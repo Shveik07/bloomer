@@ -163,7 +163,7 @@ export function ActionConfiguration({ coupons }: ActionConfigurationProps) {
 
     // Handle coupon selection
     const handleCouponChange = (value: string) => {
-        form.setValue('couponId', value);
+        form.setValue('couponId', value ? Number(value) : undefined);
     };
 
     return (
@@ -244,7 +244,7 @@ export function ActionConfiguration({ coupons }: ActionConfigurationProps) {
                                 <FormLabel className="flex items-center gap-1">
                                     <Ticket className="w-3 h-3" /> Select Coupon
                                 </FormLabel>
-                                <Select value={field.value} onValueChange={handleCouponChange}>
+                                <Select value={field.value ? String(field.value) : ''} onValueChange={handleCouponChange}>
                                     <FormControl>
                                         <SelectTrigger>
                                             <SelectValue placeholder="Choose a coupon" />
@@ -257,7 +257,7 @@ export function ActionConfiguration({ coupons }: ActionConfigurationProps) {
                                             </div>
                                         ) : (
                                             coupons.map((coupon) => (
-                                                <SelectItem key={coupon.id} value={coupon.id}>
+                                                <SelectItem key={coupon.id} value={String(coupon.id)}>
                                                     <span className="font-mono font-medium">{coupon.codeName}</span>
                                                     <span className="text-muted-foreground ml-2">({coupon.discount}% off)</span>
                                                 </SelectItem>

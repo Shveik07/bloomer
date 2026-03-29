@@ -11,7 +11,7 @@ export type AuditAction =
 
 interface AuditLogParams {
   action: AuditAction;
-  userId: string;
+  userId: number;
   targetId?: string;
   targetType?: string;
   metadata?: Prisma.InputJsonValue;
@@ -27,9 +27,9 @@ export async function createAuditLog(params: AuditLogParams): Promise<void> {
       data: {
         action: params.action,
         userId: params.userId,
-        targetId: params.targetId ?? null,
-        targetType: params.targetType ?? null,
-        metadata: params.metadata ?? null,
+        targetId: params.targetId ?? undefined,
+        targetType: params.targetType ?? undefined,
+        metadata: params.metadata !== undefined ? params.metadata : Prisma.JsonNull,
       },
     });
   } catch (error) {

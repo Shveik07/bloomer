@@ -43,7 +43,7 @@ type AutomationCategory = "lifecycle" | "marketing" | "transactional" | "other"
 
 // Database model type
 type AutomationDB = {
-  id: string;
+  id: number;
   name: string;
   description?: string | null;
   status: string;
@@ -53,17 +53,17 @@ type AutomationDB = {
   actionType: string;
   createdAt: string;
   updatedAt: string;
-  shopId: string;
-  audienceId?: string | null;
+  shopId: number;
+  audienceId?: number | null;
   audience?: {
-    id: string;
+    id: number;
     name: string;
   } | null;
 }
 
 // UI display type (extends DB with computed/placeholder fields)
 type AutomationRow = {
-  id: string;
+  id: number;
   title: string;
   description?: string;
   status: AutomationStatus;
@@ -71,7 +71,7 @@ type AutomationRow = {
   triggerType: string;
   timing: number;
   actionType: string;
-  audienceId?: string | null;
+  audienceId?: number | null;
   audienceName?: string | null;
   // Placeholder metrics
   triggers: number;
@@ -116,8 +116,8 @@ function useDebounced<T>(value: T, delay: number): T {
   return debouncedValue;
 }
 
-function shortId(id: string) {
-  return id.length > 8 ? id.slice(0, 6) + "…" : id
+function shortId(id: number) {
+  return id > 999999 ? `${id}…` : `${id}`
 }
 
 function monthKey(iso: string) {
@@ -136,7 +136,7 @@ export default function AutomationsPage() {
   const [editingAutomation, setEditingAutomation] = useState<AutomationRow | null>(null)
   const [automations, setAutomations] = useState<AutomationRow[]>([])
   const [isLoading, setIsLoading] = useState(true)
-  const [copiedId, setCopiedId] = useState<string | null>(null)
+  const [copiedId, setCopiedId] = useState<number | null>(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
 
   // Fetch automations from API
@@ -185,7 +185,7 @@ export default function AutomationsPage() {
   const [page, setPage] = useState(1)
 
   // Delete
-  const handleDeleteAutomation = async (id: string) => {
+  const handleDeleteAutomation = async (id: number) => {
     if (confirm("Are you sure you want to delete this automation?")) {
       try {
         const response = await fetch(`/api/automation/${id}`, {
@@ -205,7 +205,7 @@ export default function AutomationsPage() {
   }
 
   // Pause/Resume
-  const handleTogglePause = async (id: string) => {
+  const handleTogglePause = async (id: number) => {
     const automation = automations.find(a => a.id === id);
     if (!automation) return;
 
@@ -266,7 +266,7 @@ export default function AutomationsPage() {
   }
 
   // Copy link
-  function automationUrl(id: string) {
+  function automationUrl(id: number) {
     if (typeof window === "undefined") return `/automations/${id}`
     return `${window.location.origin}/automations/${id}`
   }

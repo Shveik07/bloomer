@@ -62,7 +62,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       if (user?.id) {
         await createAuditLog({
           action: "USER_LOGIN",
-          userId: user.id,
+          userId: Number(user.id),
           metadata: { email: user.email },
         });
       }

@@ -17,13 +17,13 @@ import {
 } from '@/components/ui/select';
 
 interface Audience {
-  id: string;
+  id: number;
   name: string;
   count: number;
 }
 
 interface Customer {
-  id: string;
+  id: number;
   firstName: string;
   lastName: string;
   email: string;
@@ -263,7 +263,7 @@ export default function CreateCampaignModal({
                   {selectedAudience.includes('all')
                     ? 'All Customers'
                     : selectedAudience
-                        .map((id) => audiences.find((a) => a.id === id)?.name || id)
+                        .map((id) => audiences.find((a) => String(a.id) === id)?.name || id)
                         .join(', ')}
                 </SelectValue>
               </SelectTrigger>
@@ -293,15 +293,15 @@ export default function CreateCampaignModal({
                       className="p-2 flex items-center justify-between cursor-pointer hover:bg-muted rounded"
                       onClick={() =>
                         setSelectedAudience((prev) => {
-                          
+
                           let newSelection = prev.filter((id) => id !== 'all');
 
-                          if (prev.includes(audience.id)) {
-                            
-                            newSelection = newSelection.filter((id) => id !== audience.id);
+                          if (prev.includes(String(audience.id))) {
+
+                            newSelection = newSelection.filter((id) => id !== String(audience.id));
                           } else {
-                            
-                            newSelection.push(audience.id);
+
+                            newSelection.push(String(audience.id));
                           }
 
                           return newSelection;
@@ -310,14 +310,14 @@ export default function CreateCampaignModal({
                     >
                       <span>
                         {audience.name} ({audience.count.toLocaleString()}{' '}
-                        {audience.id === 'single' ? 'recipient' : 'customers'})
+                        {String(audience.id) === 'single' ? 'recipient' : 'customers'})
                       </span>
                       <input
                         type="checkbox"
                         checked={
                           selectedAudience.includes('all')
                             ? false
-                            : selectedAudience.includes(audience.id)
+                            : selectedAudience.includes(String(audience.id))
                         }
                         readOnly
                         className="w-4 h-4"

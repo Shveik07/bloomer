@@ -50,7 +50,7 @@ export async function POST() {
     if (activeShopId) {
       shop = await db.shop.findFirst({
         where: {
-          id: activeShopId,
+          id: Number(activeShopId),
           userId: user.id,
         },
       });
@@ -115,7 +115,7 @@ export async function POST() {
         include: {addresses: true},
       });
 
-      let customerId: string;
+      let customerId: number;
 
       if (existingCustomer) {
         await db.customer.update({

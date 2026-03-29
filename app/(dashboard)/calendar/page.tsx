@@ -7,6 +7,7 @@ import interactionPlugin from "@fullcalendar/interaction";
 import type {DatesSetArg, EventClickArg} from "@fullcalendar/core";
 import type {DateClickArg} from "@fullcalendar/interaction";
 import {useRef, useState, useEffect} from "react";
+import {useTranslation} from "react-i18next";
 import {
   Dialog,
   DialogContent,
@@ -43,6 +44,7 @@ type Mode = "create" | "edit";
  * https://fullcalendar.io/docs
  */
 export default function CalendarPage() {
+  const { t } = useTranslation();
   const calendarRef = useRef<FullCalendar | null>(null);
 
   const [events, setEvents] = useState<any[]>([]);
@@ -134,12 +136,12 @@ export default function CalendarPage() {
     const data = await res.json();
 
     if (!res.ok) {
-      toast.error(data.message || "Something went wrong");
+      toast.error(data.message || t('calendar.error'));
       return;
     }
     setEvents((prev) => [...prev, data]);
     setOpen(false);
-    const msg = mode === "create" ? "Event Created" : "Event Updated";
+    const msg = mode === "create" ? t('calendar.eventCreated') : t('calendar.eventUpdated');
     toast.success(msg);
     fetchEvent();
   };
@@ -147,7 +149,7 @@ export default function CalendarPage() {
   const handleDelete = async () => {
     if (!editingEventId) return;
 
-    const confirmed = confirm("Delete this event?");
+    const confirmed = confirm(t('calendar.confirmDelete'));
     if (!confirmed) return;
 
     setIsLoading(true);
@@ -159,16 +161,16 @@ export default function CalendarPage() {
       const data = await res.json();
 
       if (!res.ok) {
-        toast.error(data.message || "Failed to delete");
+        toast.error(data.message || t('calendar.deleteError'));
         return;
       }
 
-      toast.success("Event deleted");
+      toast.success(t('calendar.eventDeleted'));
       setOpen(false);
       await fetchEvent();
     } catch (e) {
       console.error(e);
-      toast.error("Failed to delete event");
+      toast.error(t('calendar.deleteError'));
     } finally {
       setIsLoading(false);
     }
@@ -205,11 +207,11 @@ export default function CalendarPage() {
     <div className="p-6 space-y-4">
       {/* Header */}
       <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold">Calendar</h1>
+        <h1 className="text-2xl font-bold">{t('calendar.title')}</h1>
 
         <Button onClick={() => setOpen(true)}>
           <CalendarPlus />
-          Event
+          {t('calendar.event')}
         </Button>
       </div>
 
@@ -235,19 +237,19 @@ export default function CalendarPage() {
                 value=""
                 className="flex-1 sm:flex-initial"
                 onClick={viewMonth}>
-                Month
+                {t('calendar.month')}
               </TabsTrigger>
               <TabsTrigger
                 value=""
                 className="flex-1 sm:flex-initial"
                 onClick={viewWeek}>
-                Week
+                {t('calendar.week')}
               </TabsTrigger>
               <TabsTrigger
                 value=""
                 className="flex-1 sm:flex-initial"
                 onClick={viewDay}>
-                Day
+                {t('calendar.day')}
               </TabsTrigger>
             </TabsList>
           </Tabs>
@@ -291,16 +293,16 @@ export default function CalendarPage() {
         <DialogContent className="sm:max-w-[640px]">
           <DialogHeader>
             <DialogTitle>
-              {mode === "create" ? "Add Event" : "Edit Event"}
+              {mode === "create" ? t('calendar.addEvent') : t('calendar.editEvent')}
             </DialogTitle>
           </DialogHeader>
 
           <div className="space-y-5">
             <div className="grid gap-2">
-              <Label htmlFor="title">Title</Label>
+              <Label htmlFor="title">{t('calendar.eventTitle')}</Label>
               <Input
                 id="title"
-                placeholder="Event Title"
+                placeholder={t('calendar.eventTitlePlaceholder')}
                 value={newEvent.title}
                 onChange={(e) =>
                   setNewEvent({...newEvent, title: e.target.value})
@@ -309,10 +311,10 @@ export default function CalendarPage() {
             </div>
 
             <div className="grid gap-2">
-              <Label htmlFor="notes">Notes</Label>
+              <Label htmlFor="notes">{t('calendar.notes')}</Label>
               <Input
                 id="notes"
-                placeholder="Notes"
+                placeholder={t('calendar.notesPlaceholder')}
                 value={newEvent.notes}
                 onChange={(e) =>
                   setNewEvent({...newEvent, notes: e.target.value})
@@ -322,7 +324,7 @@ export default function CalendarPage() {
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div className="grid gap-2">
-                <Label htmlFor="start">Start</Label>
+                <Label htmlFor="start">{t('calendar.startDate')}</Label>
                 <Input
                   id="start"
                   type="datetime-local"
@@ -334,7 +336,7 @@ export default function CalendarPage() {
               </div>
 
               <div className="grid gap-2">
-                <Label htmlFor="end">End</Label>
+                <Label htmlFor="end">{t('calendar.endDate')}</Label>
                 <Input
                   id="end"
                   type="datetime-local"
@@ -353,12 +355,12 @@ export default function CalendarPage() {
                 variant="destructive"
                 onClick={handleDelete}
                 disabled={isLoading}>
-                Delete
+                {t('common.delete')}
               </Button>
             )}
 
             <DialogClose asChild>
-              <Button variant="outline">Cancel</Button>
+              <Button variant="outline">{t('common.cancel')}</Button>
             </DialogClose>
 
             <Button
@@ -366,7 +368,7 @@ export default function CalendarPage() {
               type="submit"
               disabled={isLoading}
               onClick={handleSave}>
-              {isLoading ? "Saving..." : "Save Event"}
+              {isLoading ? t('common.saving') : t('calendar.saveEvent')}
             </Button>
           </DialogFooter>
         </DialogContent>

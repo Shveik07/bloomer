@@ -36,7 +36,7 @@ export async function GET(
     if (activeShopId) {
       shop = await db.shop.findFirst({
         where: {
-          id: activeShopId,
+          id: Number(activeShopId),
           userId: user.id, // Security: ensure shop belongs to authenticated user
         },
       });
@@ -57,7 +57,7 @@ export async function GET(
     }
 
     const audience = await db.audience.findFirst({
-      where: {id: audienceId, userId: user.id, shopId: shop.id},
+      where: {id: Number(audienceId), userId: user.id, shopId: shop.id},
     });
 
     if (!audience)
@@ -95,7 +95,7 @@ export async function GET(
       const customerIds = audience.customerIds ?? [];
       if (customerIds.length > 0) {
         customers = await db.customer.findMany({
-          where: {id: {in: customerIds}},
+          where: {id: {in: customerIds.map(Number)}},
           include: {addresses: true, orders: true},
         });
       }
@@ -129,7 +129,7 @@ export async function POST(
     if (activeShopId) {
       shop = await db.shop.findFirst({
         where: {
-          id: activeShopId,
+          id: Number(activeShopId),
           userId: user.id, // Security: ensure shop belongs to authenticated user
         },
       });
@@ -150,7 +150,7 @@ export async function POST(
     }
 
     const audience = await db.audience.findFirst({
-      where: {id: audienceId, userId: user.id, shopId: shop.id},
+      where: {id: Number(audienceId), userId: user.id, shopId: shop.id},
     });
 
     if (!audience) {
@@ -177,20 +177,20 @@ export async function POST(
     // Verify all customers belong to the shop
     // prevents: adding customers from another shop/user and manually call
     const validCustomers = await db.customer.findMany({
-      where: {id: {in: customerIds}, shopId: shop.id},
+      where: {id: {in: customerIds.map(Number)}, shopId: shop.id},
       select: {id: true},
     });
     // Convert to Set for fast lookup
-    // validCustomers = [{ id: "c1" }, { id: "c3" }, { id: "c5" }]
+    // validCustomers = [{ id: 1 }, { id: 3 }, { id: 5 }]
     // Convert to:
-    // validIds = Set [ "c1", "c3", "c5" ]
+    // validIds = Set [ 1, 3, 5 ]
     const validIds = new Set(validCustomers.map((c) => c.id));
 
     // checking multiple IDs with Set.has(id)
     // array.filter((item) => condition) , condition must return true or false
-    // customerIds = ["c1", "c2", "c3","c4"], validIds = Set ["c1", "c3", "c5" ]
-    // toAdd = ["c1", "c3"]
-    const toAdd = customerIds.filter((id) => validIds.has(id));
+    // customerIds = [1, 2, 3, 4], validIds = Set [1, 3, 5]
+    // toAdd = [1, 3]
+    const toAdd = customerIds.filter((id) => validIds.has(Number(id)));
 
     if (toAdd.length === 0) {
       return NextResponse.json(
@@ -207,7 +207,7 @@ export async function POST(
     const updatedIds = [...new Set([...existingIds, ...toAdd])];
 
     await db.audience.update({
-      where: {id: audienceId},
+      where: {id: Number(audienceId)},
       data: {customerIds: updatedIds},
     });
 
@@ -234,7 +234,7 @@ export async function DELETE(
     }
 
     const audience = await db.audience.findFirst({
-      where: {id: audienceId, userId: user.id},
+      where: {id: Number(audienceId), userId: user.id},
     });
 
     if (!audience) {
@@ -256,7 +256,7 @@ export async function DELETE(
       (id) => id !== customerId,
     );
     await db.audience.update({
-      where: {id: audienceId},
+      where: {id: Number(audienceId)},
       data: {customerIds: updatedIds},
     });
 

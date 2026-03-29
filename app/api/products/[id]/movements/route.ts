@@ -18,7 +18,7 @@ import { getCurrentUser } from "@/actions/getCurrentUser";
 import db from "@/lib/prisma";
 
 export type MovementItem = {
-  id: string;
+  id: number;
   type: string;
   quantity: number;
   previousInventory: number;
@@ -37,8 +37,8 @@ export type MovementsResponse = {
 const DEFAULT_LIMIT = 20;
 const MAX_LIMIT = 100;
 
-function encodeCursor(id: string): string {
-  return Buffer.from(JSON.stringify({ id })).toString("base64url");
+function encodeCursor(id: number): string {
+  return Buffer.from(JSON.stringify({ id: String(id) })).toString("base64url");
 }
 
 function decodeCursor(cursor: string): { id: string } | null {
@@ -55,7 +55,8 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { id: productId } = await params;
+    const { id: productIdStr } = await params;
+    const productId = Number(productIdStr);
     const user = await getCurrentUser();
 
     if (!user) {
@@ -94,7 +95,7 @@ export async function GET(
       where: { productId },
       orderBy: { createdAt: "desc" },
       take: limit + 1,
-      ...(decoded && { cursor: { id: decoded.id }, skip: 1 }),
+      ...(decoded && { cursor: { id: Number(decoded.id) }, skip: 1 }),
     });
 
     const hasMore = movements.length > limit;

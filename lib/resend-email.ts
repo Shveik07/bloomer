@@ -22,7 +22,7 @@ const BASE_URL =
   "http://localhost:3000";
 
 export type CampaignRecipient = {
-  id: string;
+  id: number;
   email: string;
   firstName: string;
   lastName: string;
@@ -31,7 +31,7 @@ export type CampaignRecipient = {
 
 // Helper function to send campaign emails
 export async function sendCampaignEmails(
-  campaignId: string,
+  campaignId: number,
   customers: CampaignRecipient[],
   subject: string,
   emailBody: string,
@@ -362,8 +362,8 @@ export function replaceMergeTags(content: string, data: MergeTagData): string {
  * Send automation email to a customer and increment sent count
  */
 export async function sendAutomationEmail(
-  automationId: string,
-  customer: { id: string; email: string; firstName: string; lastName: string },
+  automationId: number,
+  customer: { id: number; email: string; firstName: string; lastName: string },
   subject: string,
   emailBody: string,
   shopName: string

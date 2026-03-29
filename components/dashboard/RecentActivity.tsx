@@ -61,7 +61,7 @@ function ActivityContent({ item }: { item: ActivityItem }) {
       return (
         <>
           <p className="text-sm font-medium text-foreground truncate">
-            Order #{item.id.slice(-6)}
+            Order #{String(item.id).slice(-6)}
           </p>
           <p className="text-sm text-muted-foreground truncate">
             {item.data.totalAmount != null

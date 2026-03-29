@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Trash2, Loader2 } from "lucide-react";
 
 type Coupon = {
-  id: string;
+  id: number;
   codeName: string;
   description: string | null;
   discount: number;
@@ -16,10 +16,10 @@ type Coupon = {
 };
 
 export default function CouponList({ coupons }: { coupons: Coupon[] }) {
-  const [isDeleting, setIsDeleting] = useState<string | null>(null);
+  const [isDeleting, setIsDeleting] = useState<number | null>(null);
   const router = useRouter();
 
-  async function handleDelete(id: string) {
+  async function handleDelete(id: number) {
     if (!confirm("Are you sure you want to delete this coupon?")) return;
 
     setIsDeleting(id);

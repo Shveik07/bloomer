@@ -39,7 +39,7 @@ export async function GET() {
         if (activeShopId) {
             shop = await db.shop.findFirst({
                 where: {
-                    id: activeShopId,
+                    id: Number(activeShopId),
                     userId: user.id  // Security: ensure shop belongs to authenticated user
                 }
             });
@@ -116,7 +116,7 @@ export async function POST(req: Request) {
         if (activeShopId) {
             shop = await db.shop.findFirst({
                 where: {
-                    id: activeShopId,
+                    id: Number(activeShopId),
                     userId: user.id // Security: verify ownership
                 }
             });

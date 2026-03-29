@@ -17,20 +17,20 @@ export default async function CouponsPage() {
   const coupons = result.success ? result.coupons : [];
 
   const tips = [
-    "Create unique coupon codes for your customers",
-    "Add a description to track what each coupon is for",
-    "Set discount percentages between 0\u2013100%",
-    "Choose expiration dates for time-limited offers",
-    "Manage and delete coupons from the list below",
+    "Создавайте уникальные коды купонов для ваших клиентов",
+    "Добавьте описание для отслеживания назначения каждого купона",
+    "Устанавливайте процент скидки от 0 до 100%",
+    "Выбирайте даты истечения для ограниченных по времени предложений",
+    "Управляйте и удаляйте купоны из списка ниже",
   ];
 
   return (
     <main className="space-y-4 sm:space-y-6 w-full max-w-full overflow-x-hidden">
       {/* Page Header */}
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Coupons</h1>
+        <h1 className="text-2xl font-bold tracking-tight">Купоны</h1>
         <p className="text-sm text-muted-foreground mt-1">
-          Create and manage discount codes for your customers
+          Создание и управление скидочными кодами для ваших клиентов
         </p>
       </div>
 
@@ -47,9 +47,9 @@ export default async function CouponsPage() {
                 <Info className="h-5 w-5 text-blue-600 dark:text-blue-400" />
               </div>
               <div>
-                <CardTitle>Quick Guide</CardTitle>
+                <CardTitle>Краткое руководство</CardTitle>
                 <CardDescription>
-                  How to create and manage coupons
+                  Как создавать и управлять купонами
                 </CardDescription>
               </div>
             </div>
@@ -75,7 +75,7 @@ export default async function CouponsPage() {
               <Tag className="h-5 w-5" />
             </div>
             <div className="flex items-center gap-3">
-              <CardTitle>Your Coupons</CardTitle>
+              <CardTitle>Ваши купоны</CardTitle>
               <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-muted text-muted-foreground ring-border">
                 {coupons.length}
               </span>

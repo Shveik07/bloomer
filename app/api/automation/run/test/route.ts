@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
 
     // Verify user owns this shop
     const shop = await db.shop.findFirst({
-      where: { id: activeShopId, userId: user.id },
+      where: { id: Number(activeShopId), userId: user.id },
     });
     if (!shop) {
       return NextResponse.json(
@@ -66,9 +66,9 @@ export async function POST(request: NextRequest) {
 
     const startTime = Date.now();
 
-    const result = await processAutomationsForShop(activeShopId, {
+    const result = await processAutomationsForShop(Number(activeShopId), {
       dryRun,
-      automationId,
+      automationId: automationId ? Number(automationId) : undefined,
     });
 
     const duration = Date.now() - startTime;
@@ -120,7 +120,7 @@ export async function GET(request: NextRequest) {
 
     // Verify user owns this shop
     const shop = await db.shop.findFirst({
-      where: { id: activeShopId, userId: user.id },
+      where: { id: Number(activeShopId), userId: user.id },
     });
     if (!shop) {
       return NextResponse.json(
@@ -135,9 +135,9 @@ export async function GET(request: NextRequest) {
 
     console.log(`Getting automation preview for shop ${activeShopId}`);
 
-    const result = await processAutomationsForShop(activeShopId, {
+    const result = await processAutomationsForShop(Number(activeShopId), {
       dryRun: true,
-      automationId,
+      automationId: automationId ? Number(automationId) : undefined,
     });
 
     return NextResponse.json({

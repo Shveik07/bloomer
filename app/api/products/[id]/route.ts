@@ -22,7 +22,8 @@ export async function PUT(
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
-        const { id } = await params;
+        const { id: idStr } = await params;
+        const id = Number(idStr);
 
         // Authenticate the user
         const user = await getCurrentUser();
@@ -36,7 +37,7 @@ export async function PUT(
 
         // Get the product and verify ownership through shop
         const existingProduct = await db.product.findUnique({
-            where: { id },
+            where: { id: Number(id) },
             include: { shop: true }
         });
 
@@ -79,7 +80,7 @@ export async function PUT(
 
         // Update the product
         const updatedProduct = await db.product.update({
-            where: { id },
+            where: { id: Number(id) },
             data: updateData,
             include: {
                 shop: true
@@ -112,7 +113,8 @@ export async function DELETE(
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
-        const { id } = await params;
+        const { id: idStr } = await params;
+        const id = Number(idStr);
 
         // Authenticate the user
         const user = await getCurrentUser();
@@ -126,7 +128,7 @@ export async function DELETE(
 
         // Get the product and verify ownership through shop
         const existingProduct = await db.product.findUnique({
-            where: { id },
+            where: { id: Number(id) },
             include: { shop: true }
         });
 
@@ -147,7 +149,7 @@ export async function DELETE(
 
         // Delete the product
         await db.product.delete({
-            where: { id }
+            where: { id: Number(id) }
         });
 
         return NextResponse.json(

@@ -92,7 +92,7 @@ function aggregateOrdersByMonth(orders: SquareOrder[]): {
  * Retrieves a valid access token for the given user.
  * Refreshes the token automatically if it's expired or about to expire.
  */
-export async function getSquareAccessToken(userId: string): Promise<string | null> {
+export async function getSquareAccessToken(userId: number): Promise<string | null> {
   const integration = await db.squareIntegration.findUnique({
     where: { userId },
   });
@@ -161,7 +161,7 @@ export type SquareCustomersResponse = {
 };
 
 export async function fetchSquareCustomerCount(
-  userId: string
+  userId: number
 ): Promise<SquareCustomersResponse | null> {
   const accessToken = await getSquareAccessToken(userId);
   if (!accessToken) return null;
@@ -211,7 +211,7 @@ export async function fetchSquareCustomerCount(
   }
 }
 
-export async function fetchSquareOrders(userId: string): Promise<SquareOrdersResponse | null> {
+export async function fetchSquareOrders(userId: number): Promise<SquareOrdersResponse | null> {
   const accessToken = await getSquareAccessToken(userId);
 
   if (!accessToken) {

@@ -1,6 +1,7 @@
 "use client";
 
 import {useState, useMemo, useEffect} from "react";
+import {useTranslation} from "react-i18next";
 import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/card";
 import {Button} from "@/components/ui/button";
 import {Input} from "@/components/ui/input";
@@ -46,7 +47,7 @@ type DisplayOrderStatus = "Completed" | "Pending" | "Shipped" | "Cancelled";
 type OrderStatus = DisplayOrderStatus | "All";
 
 interface Order {
-  id: string;
+  id: number;
   customer: string;
   date: string;
   total: string;
@@ -58,7 +59,7 @@ interface Order {
   };
 
   orderItems?: {
-    id: string;
+    id: number;
     name: string;
     quantity: number;
     unitPrice: string;
@@ -70,7 +71,7 @@ interface Order {
 }
 
 type CustomerOption = {
-  id: string;
+  id: number;
   firstName?: string | null;
   lastName?: string | null;
   email?: string | null;
@@ -78,7 +79,7 @@ type CustomerOption = {
 };
 
 type ProductOption = {
-  id: string;
+  id: number;
   name: string;
   retailPrice: number;
   quantity: number;
@@ -87,7 +88,7 @@ type ProductOption = {
 };
 
 type OrderItem = {
-  productId: string;
+  productId: number;
   name: string;
   retailPrice: number;
   quantity: number;
@@ -157,6 +158,7 @@ function formatMoney(amountCents?: number, currency?: string): string {
 }
 
 export default function OrdersPage() {
+  const { t } = useTranslation();
   // order
   const [orders, setOrders] = useState<Order[]>([]);
   const [ordersLoading, setOrdersLoading] = useState(true);
@@ -178,7 +180,7 @@ export default function OrdersPage() {
   // new order customer
   const [customers, setCustomers] = useState<CustomerOption[]>([]);
   const [customersLoading, setCustomersLoading] = useState(true);
-  const [newOrderCustomerId, setNewOrderCustomerId] = useState("walk-in");
+  const [newOrderCustomerId, setNewOrderCustomerId] = useState<number | "walk-in">("walk-in");
   const [customerSearch, setCustomerSearch] = useState("");
 
   // new order product
@@ -189,7 +191,7 @@ export default function OrdersPage() {
 
   // update order
   const [newOrderStatus, setNewOrderStatus] = useState("PENDING");
-  const [updatingOrderId, setUpdatingOrderId] = useState<string | null>(null);
+  const [updatingOrderId, setUpdatingOrderId] = useState<number | null>(null);
 
   useEffect(() => {
     const loadData = async () => {
@@ -324,7 +326,7 @@ export default function OrdersPage() {
   const filteredOrders = useMemo(() => {
     return orders.filter((order) => {
       const matchesSearch =
-        order.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        order.id.toString().includes(searchQuery.toLowerCase()) ||
         order.customer.toLowerCase().includes(searchQuery.toLowerCase());
       const matchesStatus =
         statusFilter === "All" || order.status === statusFilter;
@@ -378,7 +380,7 @@ export default function OrdersPage() {
       setCreatingOrder(true);
 
       if (selectedItems.length === 0) {
-        toast("Please add at least one product.");
+        toast.error(t('orders.addProductError'));
         return;
       }
 
@@ -410,7 +412,7 @@ export default function OrdersPage() {
         };
 
         setOrders((prev) => [mappedOrder, ...prev]);
-        toast(res.data?.message || "Order created successfully!");
+        toast.success(t('orders.orderCreated'));
       }
 
       setIsNewOrderDialogOpen(false);
@@ -421,10 +423,10 @@ export default function OrdersPage() {
       setSelectedItems([]);
     } catch (error: any) {
       console.error("Failed to create order:", error);
-      toast(
-        error?.response?.data?.error ||
-          error?.response?.data?.message ||
-          "Failed to create order.",
+      toast.error(
+        error?.response?.data?.message ||
+          error?.response?.data?.error ||
+          t('orders.createError'),
       );
     } finally {
       setCreatingOrder(false);
@@ -468,7 +470,7 @@ export default function OrdersPage() {
     });
   };
 
-  const handleQuantityChange = (productId: string, quantity: number) => {
+  const handleQuantityChange = (productId: number, quantity: number) => {
     setSelectedItems((prev) =>
       prev.map((item) => {
         if (item.productId !== productId) return item;
@@ -488,7 +490,7 @@ export default function OrdersPage() {
     );
   };
 
-  const handleRemoveItem = (productId: string) => {
+  const handleRemoveItem = (productId: number) => {
     setSelectedItems((prev) =>
       prev.filter((item) => item.productId !== productId),
     );
@@ -541,12 +543,12 @@ export default function OrdersPage() {
       setIsViewDialogOpen(true);
     } catch (error) {
       console.error("Failed to fetch order:", error);
-      toast("Failed to fetch order details.");
+      toast.error(t('orders.fetchError'));
     }
   };
 
   const handleStatusChange = async (
-    orderId: string,
+    orderId: number,
     newStatus: DisplayOrderStatus,
   ) => {
     try {
@@ -556,14 +558,14 @@ export default function OrdersPage() {
         status: mapDisplayStatusToDb(newStatus),
       });
       const message = res.data.message;
-      toast(message);
+      toast.success(message);
       await fetchOrders(defaultCurrency);
     } catch (error: any) {
       console.error("Failed to update order status:", error);
-      toast(
+      toast.error(
         error?.response?.data?.message ||
           error?.response?.data?.error ||
-          "Failed to update order status.",
+          t('orders.updateError'),
       );
     } finally {
       setUpdatingOrderId(null);
@@ -583,17 +585,17 @@ export default function OrdersPage() {
 
       const res = await axios.delete(`/api/orders/${orderToDelete.id}`);
       const message = res.data.message;
-      toast(message);
+      toast.success(message);
       await fetchOrders(defaultCurrency);
 
       setIsDeleteDialogOpen(false);
       setOrderToDelete(null);
     } catch (error: any) {
       console.error("Failed to delete order:", error);
-      toast(
+      toast.error(
         error?.response?.data?.message ||
           error?.response?.data?.error ||
-          "Failed to delete order.",
+          t('orders.deleteError'),
       );
     } finally {
       setDeletingOrder(false);
@@ -616,16 +618,16 @@ export default function OrdersPage() {
       {/* Header Section */}
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-semibold text-foreground">Orders</h1>
+          <h1 className="text-2xl font-semibold text-foreground">{t('orders.title')}</h1>
           <p className="text-sm text-muted-foreground">
-            View, manage, and track customer orders
+            {t('orders.description')}
           </p>
         </div>
         <Button
           className="flex items-center gap-2"
           onClick={() => setIsNewOrderDialogOpen(true)}>
           <Plus className="h-4 w-4" />
-          New Order
+          {t('orders.createOrder')}
         </Button>
       </div>
 
@@ -634,7 +636,7 @@ export default function OrdersPage() {
         <div className="relative flex-1 max-w-md">
           <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
           <Input
-            placeholder="Search by customer or order ID"
+            placeholder={t('orders.searchPlaceholder')}
             className="pl-10 bg-background border-border text-foreground"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -651,14 +653,14 @@ export default function OrdersPage() {
           value={statusFilter}
           onValueChange={(value) => setStatusFilter(value as OrderStatus)}>
           <SelectTrigger className="w-[180px] bg-background border-border">
-            <SelectValue placeholder="Filter by status" />
+            <SelectValue placeholder={t('orders.filterByStatus')} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="All">All Statuses</SelectItem>
-            <SelectItem value="Completed">Completed</SelectItem>
-            <SelectItem value="Pending">Pending</SelectItem>
-            <SelectItem value="Shipped">Shipped</SelectItem>
-            <SelectItem value="Cancelled">Cancelled</SelectItem>
+            <SelectItem value="All">{t('orders.allStatuses')}</SelectItem>
+            <SelectItem value="Completed">{t('orders.completed')}</SelectItem>
+            <SelectItem value="Pending">{t('orders.pending')}</SelectItem>
+            <SelectItem value="Shipped">{t('orders.shipped')}</SelectItem>
+            <SelectItem value="Cancelled">{t('orders.cancelled')}</SelectItem>
           </SelectContent>
         </Select>
         <Button
@@ -666,7 +668,7 @@ export default function OrdersPage() {
           className="flex items-center gap-2"
           onClick={() => setIsFilterDialogOpen(true)}>
           <Filter className="h-4 w-4" />
-          Filters
+          {t('common.filter')}
         </Button>
         {hasActiveFilters && (
           <Button
@@ -674,7 +676,7 @@ export default function OrdersPage() {
             size="sm"
             onClick={clearFilters}
             className="text-muted-foreground hover:text-foreground">
-            Clear filters
+            {t('common.clearFilters')}
           </Button>
         )}
       </div>
@@ -683,7 +685,7 @@ export default function OrdersPage() {
       <Card className="shadow-sm border-border">
         <CardHeader>
           <CardTitle className="text-lg text-foreground">
-            Recent Orders
+            {t('orders.recentOrders')}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -691,13 +693,13 @@ export default function OrdersPage() {
             <Table>
               <TableHeader>
                 <TableRow className="border-border">
-                  <TableHead className="text-foreground">Order ID</TableHead>
-                  <TableHead className="text-foreground">Customer</TableHead>
-                  <TableHead className="text-foreground">Date</TableHead>
-                  <TableHead className="text-foreground">Total</TableHead>
-                  <TableHead className="text-foreground">Status</TableHead>
+                  <TableHead className="text-foreground">{t('orders.orderId')}</TableHead>
+                  <TableHead className="text-foreground">{t('orders.customer')}</TableHead>
+                  <TableHead className="text-foreground">{t('common.date')}</TableHead>
+                  <TableHead className="text-foreground">{t('common.total')}</TableHead>
+                  <TableHead className="text-foreground">{t('common.status')}</TableHead>
                   <TableHead className="text-right text-foreground">
-                    Actions
+                    {t('common.actions')}
                   </TableHead>
                 </TableRow>
               </TableHeader>
@@ -707,7 +709,7 @@ export default function OrdersPage() {
                     <TableCell colSpan={6} className="text-center py-8">
                       <div className="flex items-center justify-center gap-2 text-muted-foreground">
                         <Loader2 className="h-4 w-4 animate-spin" />
-                        Loading orders from Square...
+                        {t('orders.loadingFromSquare')}
                       </div>
                     </TableCell>
                   </TableRow>
@@ -716,7 +718,7 @@ export default function OrdersPage() {
                     <TableCell
                       colSpan={6}
                       className="text-center py-8 text-muted-foreground">
-                      No orders found matching your filters.
+                      {t('orders.noOrdersFound')}
                     </TableCell>
                   </TableRow>
                 ) : (
@@ -751,10 +753,10 @@ export default function OrdersPage() {
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="Pending">Pending</SelectItem>
-                            <SelectItem value="Completed">Completed</SelectItem>
-                            <SelectItem value="Shipped">Shipped</SelectItem>
-                            <SelectItem value="Cancelled">Cancelled</SelectItem>
+                            <SelectItem value="Pending">{t('orders.pending')}</SelectItem>
+                            <SelectItem value="Completed">{t('orders.completed')}</SelectItem>
+                            <SelectItem value="Shipped">{t('orders.shipped')}</SelectItem>
+                            <SelectItem value="Cancelled">{t('orders.cancelled')}</SelectItem>
                           </SelectContent>
                         </Select>
                       </TableCell>
@@ -763,13 +765,13 @@ export default function OrdersPage() {
                           size="sm"
                           variant="outline"
                           onClick={() => handleViewOrder(order)}>
-                          View
+                          {t('common.view')}
                         </Button>
                         <Button
                           size="sm"
                           variant="destructive"
                           onClick={() => handleDeleteClick(order)}>
-                          Delete
+                          {t('common.delete')}
                         </Button>
                       </TableCell>
                     </TableRow>
@@ -787,9 +789,9 @@ export default function OrdersPage() {
         onOpenChange={setIsNewOrderDialogOpen}>
         <DialogContent className="max-w-6xl">
           <DialogHeader>
-            <DialogTitle>New Order</DialogTitle>
+            <DialogTitle>{t('orders.createOrder')}</DialogTitle>
             <DialogDescription>
-              Create a new order for a customer or as a walk-in order.
+              {t('orders.createOrderDesc')}
             </DialogDescription>
           </DialogHeader>
 
@@ -799,13 +801,13 @@ export default function OrdersPage() {
               {/* Customer search pick */}
               <div className="space-y-3">
                 <label className="text-sm font-medium text-foreground block">
-                  Customer
+                  {t('orders.customer')}
                 </label>
 
                 <div className="relative">
                   <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
-                    placeholder="Search customer by name, email, or phone"
+                    placeholder={t('orders.searchCustomerPlaceholder')}
                     value={customerSearch}
                     onChange={(e) => setCustomerSearch(e.target.value)}
                     className="pl-10"
@@ -823,17 +825,17 @@ export default function OrdersPage() {
                     }`}>
                     <p className="font-medium">Walk-in</p>
                     <p className="text-sm text-muted-foreground">
-                      No customer attached
+                      {t('orders.noCustomerAttached')}
                     </p>
                   </button>
 
                   {customersLoading ? (
                     <p className="text-sm text-muted-foreground py-4 text-center">
-                      Loading customers...
+                      {t('common.loadingCustomers')}
                     </p>
                   ) : filteredCustomers.length === 0 ? (
                     <p className="text-sm text-muted-foreground py-4 text-center">
-                      No customers found.
+                      {t('orders.noCustomersFound')}
                     </p>
                   ) : (
                     filteredCustomers.map((customer) => {
@@ -864,14 +866,14 @@ export default function OrdersPage() {
               {/* Product search pick */}
               <div className="space-y-3">
                 <label className="text-sm font-medium text-foreground">
-                  Products
+                  {t('orders.products')}
                 </label>
 
                 <div className="rounded-lg border p-4 space-y-3">
                   <div className="relative">
                     <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                     <Input
-                      placeholder="Search product by name"
+                      placeholder={t('orders.searchProductPlaceholder')}
                       value={productSearch}
                       onChange={(e) => setProductSearch(e.target.value)}
                       className="pl-10"
@@ -881,11 +883,11 @@ export default function OrdersPage() {
                   <div className="max-h-80 overflow-y-auto space-y-2">
                     {productsLoading ? (
                       <p className="text-sm text-muted-foreground py-4 text-center">
-                        Loading products...
+                        {t('common.loadingProducts')}
                       </p>
                     ) : filteredProducts.length === 0 ? (
                       <p className="text-sm text-muted-foreground py-4 text-center">
-                        No products found.
+                        {t('orders.noProductsFound')}
                       </p>
                     ) : (
                       filteredProducts.map((product) => (
@@ -918,13 +920,13 @@ export default function OrdersPage() {
               {/* Selected items */}
               <div className="space-y-3">
                 <label className="text-sm font-medium text-foreground">
-                  Selected Items
+                  {t('orders.selectedItems')}
                 </label>
 
                 <div className="rounded-lg border p-4 min-h-[320px]">
                   {selectedItems.length === 0 ? (
                     <p className="text-sm text-muted-foreground">
-                      No products selected.
+                      {t('orders.noProductsSelected')}
                     </p>
                   ) : (
                     <div className="space-y-2">
@@ -950,12 +952,12 @@ export default function OrdersPage() {
                                 each
                               </p>
                               <p className="text-xs text-muted-foreground">
-                                In stock: {item.availableQty}
+                                {t('orders.inStock')}: {item.availableQty}
                               </p>
 
                               {item.neededQty > 0 && (
                                 <p className="text-xs text-red-500">
-                                  Need to purchase {item.neededQty}
+                                  {t('orders.needToPurchase')} {item.neededQty}
                                 </p>
                               )}
                             </div>
@@ -1010,25 +1012,25 @@ export default function OrdersPage() {
               <div className="rounded-lg border p-4 space-y-4">
                 <div>
                   <label className="text-sm font-medium text-foreground mb-2 block">
-                    Status
+                    {t('common.status')}
                   </label>
                   <Select
                     value={newOrderStatus}
                     onValueChange={setNewOrderStatus}>
                     <SelectTrigger>
-                      <SelectValue placeholder="Select status" />
+                      <SelectValue placeholder={t('orders.selectStatus')} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="PENDING">Pending</SelectItem>
-                      <SelectItem value="SHIPPED">Shipped</SelectItem>
-                      <SelectItem value="COMPLETED">Completed</SelectItem>
-                      <SelectItem value="CANCELLED">Cancelled</SelectItem>
+                      <SelectItem value="PENDING">{t('orders.pending')}</SelectItem>
+                      <SelectItem value="SHIPPED">{t('orders.shipped')}</SelectItem>
+                      <SelectItem value="COMPLETED">{t('orders.completed')}</SelectItem>
+                      <SelectItem value="CANCELLED">{t('orders.cancelled')}</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
 
                 <div className="flex items-center justify-between border-t pt-4">
-                  <span className="text-sm text-muted-foreground">Total</span>
+                  <span className="text-sm text-muted-foreground">{t('common.total')}</span>
                   <span className="text-xl font-semibold">
                     {formatMoney(computedOrderTotal * 100, defaultCurrency)}
                   </span>
@@ -1049,10 +1051,10 @@ export default function OrdersPage() {
                 setNewOrderStatus("PENDING");
               }}
               disabled={creatingOrder}>
-              Cancel
+              {t('common.cancel')}
             </Button>
             <Button onClick={handleNewOrder} disabled={creatingOrder}>
-              {creatingOrder ? "Creating..." : "Create Order"}
+              {creatingOrder ? t('common.creating') : t('orders.createOrder')}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -1062,9 +1064,9 @@ export default function OrdersPage() {
       <Dialog open={isViewDialogOpen} onOpenChange={setIsViewDialogOpen}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Order Details</DialogTitle>
+            <DialogTitle>{t('orders.orderDetails')}</DialogTitle>
             <DialogDescription>
-              View detailed information about this order
+              {t('orders.viewOrderInfo')}
             </DialogDescription>
           </DialogHeader>
           {selectedOrder && (
@@ -1072,43 +1074,43 @@ export default function OrdersPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <p className="text-sm font-medium text-muted-foreground">
-                    Order ID
+                    {t('orders.orderId')}
                   </p>
                   <p className="text-foreground">{selectedOrder.id}</p>
                 </div>
                 <div>
                   <p className="text-sm font-medium text-muted-foreground">
-                    Customer
+                    {t('orders.customer')}
                   </p>
                   <p className="text-foreground">{selectedOrder.customer}</p>
                 </div>
                 <div>
                   <p className="text-sm font-medium text-muted-foreground">
-                    Email
+                    {t('common.email')}
                   </p>
                   <p className="text-foreground">
-                    {selectedOrder.customerData?.email || "N/A"}
+                    {selectedOrder.customerData?.email || t('common.na')}
                   </p>
                 </div>
 
                 <div>
                   <p className="text-sm font-medium text-muted-foreground">
-                    Phone
+                    {t('common.phone')}
                   </p>
                   <p className="text-foreground">
-                    {selectedOrder.customerData?.phoneNumber || "N/A"}
+                    {selectedOrder.customerData?.phoneNumber || t('common.na')}
                   </p>
                 </div>
 
                 <div>
                   <p className="text-sm font-medium text-muted-foreground">
-                    Date
+                    {t('common.date')}
                   </p>
                   <p className="text-foreground">{selectedOrder.date}</p>
                 </div>
                 <div>
                   <p className="text-sm font-medium text-muted-foreground">
-                    Total
+                    {t('common.total')}
                   </p>
                   <p className="text-foreground font-semibold">
                     {selectedOrder.total}
@@ -1116,7 +1118,7 @@ export default function OrdersPage() {
                 </div>
                 <div>
                   <p className="text-sm font-medium text-muted-foreground">
-                    Status
+                    {t('common.status')}
                   </p>
                   <span
                     className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${getStatusColor(
@@ -1131,7 +1133,7 @@ export default function OrdersPage() {
               {/* View items */}
               <div className="space-y-3">
                 <p className="text-sm font-medium text-muted-foreground">
-                  Items
+                  {t('orders.items')}
                 </p>
 
                 {selectedOrder.orderItems &&
@@ -1146,15 +1148,15 @@ export default function OrdersPage() {
                             {orderItems.name}
                           </p>
                           <p className="text-xs text-muted-foreground">
-                            {orderItems.unitPrice} each
+                            {orderItems.unitPrice} {t('orders.each')}
                           </p>
                           <p className="text-xs text-muted-foreground">
-                            Current stock: {orderItems.currentStock}
+                            {t('orders.currentStock')}: {orderItems.currentStock}
                           </p>
 
                           {orderItems.neededQty > 0 && (
                             <p className="text-xs text-red-500">
-                              Need to purchase {orderItems.neededQty}
+                              {t('orders.needToPurchase')} {orderItems.neededQty}
                             </p>
                           )}
                         </div>
@@ -1172,7 +1174,7 @@ export default function OrdersPage() {
                   </div>
                 ) : (
                   <p className="text-sm text-muted-foreground">
-                    No items found.
+                    {t('orders.noItemsFound')}
                   </p>
                 )}
               </div>
@@ -1182,7 +1184,7 @@ export default function OrdersPage() {
             <Button
               variant="outline"
               onClick={() => setIsViewDialogOpen(false)}>
-              Close
+              {t('common.close')}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -1194,23 +1196,23 @@ export default function OrdersPage() {
         onOpenChange={setIsDeleteDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Order?</AlertDialogTitle>
+            <AlertDialogTitle>{t('orders.deleteOrderTitle')}</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to delete order{" "}
+              {t('orders.deleteOrderDesc')}
               <span className="font-semibold text-foreground">
                 {orderToDelete?.id}
               </span>
-              ? This action cannot be undone.
+              {t('orders.deleteOrderDesc2')}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel onClick={() => setOrderToDelete(null)}>
-              Cancel
+              {t('common.cancel')}
             </AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDeleteConfirm}
               className="bg-destructive hover:bg-destructive/90">
-              Delete
+              {t('common.delete')}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -1220,15 +1222,15 @@ export default function OrdersPage() {
       <Dialog open={isFilterDialogOpen} onOpenChange={setIsFilterDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Filter Orders</DialogTitle>
+            <DialogTitle>{t('orders.filterOrders')}</DialogTitle>
             <DialogDescription>
-              Apply filters to narrow down your order list
+              {t('orders.filterOrdersDesc')}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div>
               <label className="text-sm font-medium text-foreground mb-2 block">
-                Status
+                {t('common.status')}
               </label>
               <Select
                 value={statusFilter}
@@ -1236,23 +1238,23 @@ export default function OrdersPage() {
                   setStatusFilter(value as OrderStatus)
                 }>
                 <SelectTrigger className="w-full bg-background border-border">
-                  <SelectValue placeholder="Select status" />
+                  <SelectValue placeholder={t('orders.selectStatus')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="All">All Statuses</SelectItem>
-                  <SelectItem value="Completed">Completed</SelectItem>
-                  <SelectItem value="Pending">Pending</SelectItem>
-                  <SelectItem value="Shipped">Shipped</SelectItem>
-                  <SelectItem value="Cancelled">Cancelled</SelectItem>
+                  <SelectItem value="All">{t('orders.allStatuses')}</SelectItem>
+                  <SelectItem value="Completed">{t('orders.completed')}</SelectItem>
+                  <SelectItem value="Pending">{t('orders.pending')}</SelectItem>
+                  <SelectItem value="Shipped">{t('orders.shipped')}</SelectItem>
+                  <SelectItem value="Cancelled">{t('orders.cancelled')}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <div>
               <label className="text-sm font-medium text-foreground mb-2 block">
-                Search
+                {t('common.search')}
               </label>
               <Input
-                placeholder="Search by customer or order ID"
+                placeholder={t('orders.searchPlaceholder')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="bg-background border-border text-foreground"
@@ -1261,10 +1263,10 @@ export default function OrdersPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={clearFilters}>
-              Clear All
+              {t('common.clearAll')}
             </Button>
             <Button onClick={() => setIsFilterDialogOpen(false)}>
-              Apply Filters
+              {t('orders.applyFilters')}
             </Button>
           </DialogFooter>
         </DialogContent>

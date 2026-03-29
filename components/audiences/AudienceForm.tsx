@@ -29,7 +29,7 @@ import {ArrowLeft, Trash2, Save} from "lucide-react";
 import {toast} from "sonner";
 
 type AudienceData = {
-  id: string;
+  id: number;
   name: string;
   description: string;
   status: "active" | "inactive" | "draft";

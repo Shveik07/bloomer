@@ -15,7 +15,8 @@ export async function PATCH(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { id: productId } = await params;
+    const { id: productIdStr } = await params;
+    const productId = Number(productIdStr);
     const user = await getCurrentUser();
 
     if (!user) {

@@ -41,7 +41,7 @@ const fieldDisplayMap: Record<string, string> = {
 };
 
 type AudienceData = {
-  id: string;
+  id: number;
   name: string;
   description: string;
   status: "active" | "inactive" | "draft";
@@ -59,7 +59,7 @@ type AudienceData = {
 export default function AudienceEditPage({
   params,
 }: {
-  params: Promise<{audienceId: string}>;
+  params: Promise<{audienceId: number}>;
 }) {
   const router = useRouter();
   const [audienceData, setAudienceData] = useState<AudienceData | null>(null);

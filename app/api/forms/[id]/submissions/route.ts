@@ -11,7 +11,7 @@ export async function GET(
 
   try {
     const submissions = await db.submission.findMany({
-      where: { formId: id },
+      where: { formId: Number(id) },
       orderBy: { createdAt: "desc" },
       include: { answers: true },
     });
@@ -33,7 +33,8 @@ export async function POST(
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   
-  const { id: formId } = await context.params; 
+  const { id: formIdStr } = await context.params;
+  const formId = Number(formIdStr);
   const answers = await req.json();
 
   try {

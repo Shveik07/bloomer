@@ -13,7 +13,8 @@ export async function GET(
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
-        const { id } = await params;
+        const { id: idStr } = await params;
+        const id = Number(idStr);
 
         const user = await getCurrentUser();
         if (!user) {
@@ -67,7 +68,8 @@ export async function DELETE(
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
-        const { id } = await params;
+        const { id: idStr } = await params;
+        const id = Number(idStr);
 
         // Authenticate user
         const user = await getCurrentUser();
@@ -95,14 +97,14 @@ export async function DELETE(
 
         // Delete the shop (cascade handles products, customers, campaigns, inventory movements)
         await db.shop.delete({
-            where: { id }
+            where: { id: Number(id) }
         });
 
         // Check if deleted shop was the active shop
         const cookieStore = await cookies();
         const activeShopId = cookieStore.get('activeShopId')?.value;
 
-        if (activeShopId === id) {
+        if (activeShopId === String(id)) {
             // Find another shop to set as active
             const nextShop = await db.shop.findFirst({
                 where: { userId: user.id }
@@ -110,7 +112,7 @@ export async function DELETE(
 
             if (nextShop) {
                 // Set the next shop as active
-                cookieStore.set('activeShopId', nextShop.id, {
+                cookieStore.set('activeShopId', String(nextShop.id), {
                     httpOnly: true,
                     secure: process.env.NODE_ENV === 'production',
                     sameSite: 'lax',

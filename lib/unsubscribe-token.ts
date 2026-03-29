@@ -4,13 +4,13 @@ const SECRET = process.env.UNSUBSCRIBE_SECRET;
 const EXPIRES_IN = "30d";
 
 export interface UnsubscribePayload {
-  customerId: string;
+  customerId: number;
 }
 
 /**
  * Generate a signed JWT for the unsubscribe link. Use at send time.
  */
-export function signUnsubscribeToken(customerId: string): string {
+export function signUnsubscribeToken(customerId: number): string {
   if (!SECRET) {
     throw new Error("UNSUBSCRIBE_SECRET is not set in environment variables");
   }

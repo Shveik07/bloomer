@@ -1,5 +1,5 @@
 export type Coupon = {
-  id: string;
+  id: number;
   codeName: string;
   discount: number;
   validUntil: string;

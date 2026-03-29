@@ -33,7 +33,7 @@ export type ActivityType =
 export type ActivityItem =
   | {
       type: "order";
-      id: string;
+      id: number;
       createdAt: string;
       source: "prisma" | "square";
       data: {
@@ -45,7 +45,7 @@ export type ActivityItem =
     }
   | {
       type: "customer";
-      id: string;
+      id: number;
       createdAt: string;
       data: {
         name: string;
@@ -54,7 +54,7 @@ export type ActivityItem =
     }
   | {
       type: "low_stock";
-      id: string;
+      id: number;
       createdAt: string;
       data: {
         productName: string;
@@ -64,7 +64,7 @@ export type ActivityItem =
     }
   | {
       type: "inventory_adjustment";
-      id: string;
+      id: number;
       createdAt: string;
       data: {
         productName: string;
@@ -83,8 +83,8 @@ export type ActivityFeedResponse = {
 const DEFAULT_LIMIT = 10;
 const MAX_LIMIT = 50;
 
-function encodeCursor(createdAt: string, id: string, type: string): string {
-  return Buffer.from(JSON.stringify({ createdAt, id, type })).toString("base64url");
+function encodeCursor(createdAt: string, id: number, type: string): string {
+  return Buffer.from(JSON.stringify({ createdAt, id: String(id), type })).toString("base64url");
 }
 
 function decodeCursor(cursor: string): { createdAt: string; id: string; type: string } | null {
@@ -97,20 +97,20 @@ function decodeCursor(cursor: string): { createdAt: string; id: string; type: st
 }
 
 async function getShopForUser(
-  userId: string,
+  userId: number,
   activeShopId: string | null,
   queryShopId: string | null
-): Promise<{ id: string } | null> {
+): Promise<{ id: number } | null> {
   const shopId = queryShopId || activeShopId;
   if (shopId) {
     const shop = await db.shop.findFirst({
-      where: { id: shopId, userId },
+      where: { id: Number(shopId), userId: Number(userId) },
       select: { id: true },
     });
     return shop;
   }
   const shop = await db.shop.findFirst({
-    where: { userId },
+    where: { userId: Number(userId) },
     select: { id: true },
   });
   return shop;
@@ -185,7 +185,7 @@ export async function GET(req: NextRequest) {
     }
 
     // Build unified activity items with sort key
-    type Row = { createdAt: Date; id: string; type: ActivityType; item: ActivityItem };
+    type Row = { createdAt: Date; id: number; type: ActivityType; item: ActivityItem };
     const rows: Row[] = [];
 
     for (const o of prismaOrders) {
@@ -266,11 +266,11 @@ export async function GET(req: NextRequest) {
     for (const o of squareOrders) {
       rows.push({
         createdAt: new Date(o.created_at),
-        id: o.id,
+        id: Number(o.id),
         type: "order",
         item: {
           type: "order",
-          id: o.id,
+          id: Number(o.id),
           createdAt: o.created_at,
           source: "square",
           data: {
@@ -287,7 +287,7 @@ export async function GET(req: NextRequest) {
       const tA = a.createdAt.getTime();
       const tB = b.createdAt.getTime();
       if (tB !== tA) return tB - tA;
-      return a.id.localeCompare(b.id);
+      return String(a.id).localeCompare(String(b.id));
     });
 
     // Apply cursor
@@ -296,7 +296,7 @@ export async function GET(req: NextRequest) {
       const idx = rows.findIndex(
         (r) =>
           r.createdAt.toISOString() === cursor.createdAt &&
-          r.id === cursor.id &&
+          r.id === Number(cursor.id) &&
           r.type === cursor.type
       );
       startIndex = idx >= 0 ? idx + 1 : 0;

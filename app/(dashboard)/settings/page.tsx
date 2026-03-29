@@ -17,6 +17,7 @@ import { signOut } from "next-auth/react";
 import AccountDetails from "@/components/settings/AccountDetails";
 import { useUser } from "@/context/AuthContext";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useTranslation } from "react-i18next";
 
 type ShopFormData = {
   name: string;

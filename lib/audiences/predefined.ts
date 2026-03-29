@@ -6,13 +6,13 @@ lte	≤	less than or equal
 lt	<	less than
 */
 
-export async function getAllCustomers(shopId: string) {
+export async function getAllCustomers(shopId: number) {
   return db.customer.findMany({
     where: {shopId},
   });
 }
 
-export async function getNewCustomers(shopId: string) {
+export async function getNewCustomers(shopId: number) {
   // Date.now is in milliseconds
   // hours --> minutes --> seconds --> milliseconds
   const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
@@ -25,7 +25,7 @@ export async function getNewCustomers(shopId: string) {
   });
 }
 
-export async function getVipCustomers(shopId: string) {
+export async function getVipCustomers(shopId: number) {
   return db.customer.findMany({
     where: {
       shopId,
@@ -34,7 +34,7 @@ export async function getVipCustomers(shopId: string) {
   });
 }
 
-export async function getHighSpenders(shopId: string) {
+export async function getHighSpenders(shopId: number) {
   return db.customer.findMany({
     where: {
       shopId,
@@ -52,7 +52,7 @@ April	3
 …	…
 December	11
  */
-export async function getBirthdayNextMonth(shopId: string) {
+export async function getBirthdayNextMonth(shopId: number) {
   const today = new Date();
   // JS months: 0–11 and December edge case
   const nextMonth = ((today.getMonth() + 1) % 12) + 1;
@@ -65,7 +65,7 @@ export async function getBirthdayNextMonth(shopId: string) {
   });
 }
 
-export async function getInactiveCustomers(shopId: string) {
+export async function getInactiveCustomers(shopId: number) {
   const since = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000);
 
   /* In SQL

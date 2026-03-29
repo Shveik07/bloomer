@@ -24,7 +24,7 @@ export async function GET(request: NextRequest) {
     if (activeShopId) {
       shop = await db.shop.findFirst({
         where: {
-          id: activeShopId,
+          id: Number(activeShopId),
           userId: user.id,
         },
       });

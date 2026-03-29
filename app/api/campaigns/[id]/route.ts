@@ -27,10 +27,11 @@ export async function GET(
       );
     }
 
-    const { id } = await params;
+    const { id: idStr } = await params;
+    const id = Number(idStr);
 
     const campaign = await db.campaign.findUnique({
-      where: { id },
+      where: { id: Number(id) },
       include: {
         recipients: {
           include: {
@@ -79,13 +80,14 @@ export async function PATCH(
       );
     }
 
-    const { id } = await params;
+    const { id: idStr } = await params;
+    const id = Number(idStr);
     const body = await req.json();
     const { status, sentAt } = body;
 
     // Get the campaign with all necessary data
     const campaign = await db.campaign.findUnique({
-      where: { id },
+      where: { id: Number(id) },
       include: {
         shop: true,
         recipients: {
@@ -112,7 +114,7 @@ export async function PATCH(
 
     // Update campaign status
     const updatedCampaign = await db.campaign.update({
-      where: { id },
+      where: { id: Number(id) },
       data: {
         status,
         sentAt: sentAt ? new Date(sentAt) : null
@@ -125,7 +127,7 @@ export async function PATCH(
       if (!process.env.RESEND_API_KEY) {
         console.error('RESEND_API_KEY is missing - cannot send emails');
         await db.campaign.update({
-          where: { id },
+          where: { id: Number(id) },
           data: { status: 'Failed' }
         });
         return NextResponse.json(
@@ -194,10 +196,11 @@ export async function DELETE(
       );
     }
 
-    const { id } = await params;
+    const { id: idStr } = await params;
+    const id = Number(idStr);
 
     const campaign = await db.campaign.findUnique({
-      where: { id }
+      where: { id: Number(id) }
     });
 
     if (!campaign) {
@@ -215,7 +218,7 @@ export async function DELETE(
     }
 
     await db.campaign.delete({
-      where: { id }
+      where: { id: Number(id) }
     });
 
     return NextResponse.json(

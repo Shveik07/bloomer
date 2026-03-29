@@ -12,7 +12,8 @@ export async function PUT(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { id } = await params;
+    const { id: idStr } = await params;
+    const id = Number(idStr);
 
     // Authenticate user
     const user = await getCurrentUser();
@@ -30,7 +31,7 @@ export async function PUT(
 
     // Verify automation exists and belongs to user's shop
     const existingAutomation = await db.automation.findFirst({
-      where: { id, shopId: activeShopId },
+      where: { id, shopId: Number(activeShopId) },
       include: { shop: true },
     });
 
@@ -60,7 +61,7 @@ export async function PUT(
 
     // Update automation
     const automation = await db.automation.update({
-      where: { id },
+      where: { id: Number(id) },
       data: {
         name: name ?? existingAutomation.name,
         description: description !== undefined ? description : existingAutomation.description,
@@ -103,7 +104,8 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { id } = await params;
+    const { id: idStr } = await params;
+    const id = Number(idStr);
 
     // Authenticate user
     const user = await getCurrentUser();
@@ -121,7 +123,7 @@ export async function DELETE(
 
     // Verify automation exists and belongs to user's shop
     const existingAutomation = await db.automation.findFirst({
-      where: { id, shopId: activeShopId },
+      where: { id, shopId: Number(activeShopId) },
       include: { shop: true },
     });
 
@@ -135,7 +137,7 @@ export async function DELETE(
 
     // Delete automation
     await db.automation.delete({
-      where: { id },
+      where: { id: Number(id) },
     });
 
     return NextResponse.json({ message: "Automation deleted successfully" });

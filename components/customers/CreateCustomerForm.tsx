@@ -19,6 +19,7 @@ import {
 import {Textarea} from "@/components/ui/textarea";
 import {toast} from "sonner";
 import {Plus} from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export interface AddressProps {
   line1: string;
@@ -41,6 +42,7 @@ interface FormCustomerProps {
 }
 
 export default function CreateCustomerForm() {
+  const { t } = useTranslation();
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState<FormCustomerProps>({
     firstName: "",
@@ -128,15 +130,15 @@ export default function CreateCustomerForm() {
       const data = await response.json();
 
       if (!response.ok) {
-        toast.error(data.message || "Something went wrong");
+        toast.error(t("customers.error"));
         return;
       }
 
       if (response.ok) {
-        toast.success(data.message);
+        toast.success(t("customers.customerCreated"));
         handleResetForm();
       } else {
-        toast.error("Failed to create customer");
+        toast.error(t("customers.error"));
       }
     } catch (error) {
       console.error("Error creating customer:", error);
@@ -151,9 +153,9 @@ export default function CreateCustomerForm() {
 
       <DialogContent className="max-h-[90vh] max-w-lg flex flex-col p-6">
         <DialogHeader className="flex-shrink-0">
-          <DialogTitle>Add New Customer</DialogTitle>
+          <DialogTitle>{t("customers.createCustomer")}</DialogTitle>
           <DialogDescription>
-            Fill in the customer details below.
+            {t("customers.createCustomerDesc")}
           </DialogDescription>
         </DialogHeader>
 
@@ -161,28 +163,28 @@ export default function CreateCustomerForm() {
           <div className="flex-1 overflow-y-auto space-y-4 py-2 -mx-1 px-1">
           <Input
             name="firstName"
-            placeholder="First Name"
+            placeholder={t("customers.firstName")}
             value={formData.firstName}
             onChange={handleInputChange}
             required
           />
           <Input
             name="lastName"
-            placeholder="Last Name"
+            placeholder={t("customers.lastName")}
             value={formData.lastName}
             onChange={handleInputChange}
             required
           />
           <Input
             name="email"
-            placeholder="Email"
+            placeholder={t("customers.emailAddress")}
             value={formData.email}
             onChange={handleInputChange}
             required
           />
           <Input
             name="phoneNumber"
-            placeholder="Phone Number"
+            placeholder={t("customers.phoneNumber")}
             value={formData.phoneNumber}
             onChange={handleInputChange}
             required
@@ -190,56 +192,56 @@ export default function CreateCustomerForm() {
           <Input
             name="dateOfBirth"
             type="date"
-            placeholder="Date of Birth"
+            placeholder={t("customers.dateOfBirth")}
             value={formData.dateOfBirth}
             onChange={handleInputChange}
             required
           />
           <Textarea
             name="additionalNote"
-            placeholder="Additional Note"
+            placeholder={t("customers.additionalNote")}
             value={formData.additionalNote}
             onChange={handleInputChange}
           />
 
-          <Label>Address</Label>
+          <Label>{t("customers.address")}</Label>
           <Input
             name="line1"
-            placeholder="Line 1"
+            placeholder={t("customers.line1")}
             value={formData.address.line1}
             onChange={handleAddressChange}
             required
           />
           <Input
             name="line2"
-            placeholder="Line 2"
+            placeholder={t("customers.line2")}
             value={formData.address.line2}
             onChange={handleAddressChange}
           />
           <Input
             name="city"
-            placeholder="City"
+            placeholder={t("customers.city")}
             value={formData.address.city}
             onChange={handleAddressChange}
             required
           />
           <Input
             name="state"
-            placeholder="State"
+            placeholder={t("customers.state")}
             value={formData.address.state}
             onChange={handleAddressChange}
             required
           />
           <Input
             name="zip"
-            placeholder="ZIP"
+            placeholder={t("customers.zip")}
             value={formData.address.zip}
             onChange={handleAddressChange}
             required
           />
           <Input
             name="country"
-            placeholder="Country"
+            placeholder={t("customers.country")}
             value={formData.address.country}
             onChange={handleAddressChange}
             required
@@ -248,11 +250,11 @@ export default function CreateCustomerForm() {
           <DialogFooter className="flex-shrink-0 pt-4 border-t mt-4">
             <DialogClose asChild>
               <Button variant="destructive" onClick={handleResetForm}>
-                Cancel
+                {t("common.cancel")}
               </Button>
             </DialogClose>
             <Button variant="default" type="submit" disabled={isLoading}>
-              {isLoading ? "Saving..." : "Create Customer"}
+              {isLoading ? t("common.saving") : t("customers.createCustomer")}
             </Button>
           </DialogFooter>
         </form>

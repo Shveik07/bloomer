@@ -7,20 +7,20 @@ import CreateCampaignModal from './CreateCampaignModal';
 import { useRouter, useSearchParams } from 'next/navigation';
 
 interface Campaign {
-  id: string;
+  id: number;
   campaignName: string;
   status: "Failed" | "Draft" | "Scheduled" | "Sent";
   sentAt: string | null;
   createdAt: string;
   audience: {
-    id: string;
+    id: number;
     name: string;
   } | null;
-  recipients: { id: string; status: string; customerId: string }[];
+  recipients: { id: number; status: string; customerId: number }[];
 }
 
 interface Audience {
-  id: string;
+  id: number;
   name: string;
   count: number;
 }
@@ -38,7 +38,7 @@ function transformCampaign(campaign: any): Campaign {
     sentAt: campaign.sentAt ? new Date(campaign.sentAt).toISOString() : null,
     createdAt: new Date(campaign.createdAt).toISOString(),
     audience: campaign.audience ? { id: campaign.audience.id, name: campaign.audience.name } : null,
-    recipients: (campaign.recipients || []).map((r: { id: string; status: string; customerId: string }) => ({
+    recipients: (campaign.recipients || []).map((r: { id: number; status: string; customerId: number }) => ({
       id: r.id,
       status: r.status,
       customerId: r.customerId

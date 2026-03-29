@@ -63,7 +63,7 @@ export async function GET() {
         const customers =
             allCustomerIds.length > 0
                 ? await db.customer.findMany({
-                    where: { id: { in: allCustomerIds } },
+                    where: { id: { in: allCustomerIds.map(Number) } },
                     select: {
                         id: true,
                         createdAt: true,
@@ -79,8 +79,8 @@ export async function GET() {
 
         for (const aud of audiences) {
             const definedCustomers = (aud.customerIds || [])
-                .map((id) => customerMap.get(id))
-                .filter(Boolean) as { id: string; createdAt: Date }[];
+                .map((id) => customerMap.get(Number(id)))
+                .filter(Boolean) as { id: number; createdAt: Date }[];
 
             const customerCount = definedCustomers.length;
 

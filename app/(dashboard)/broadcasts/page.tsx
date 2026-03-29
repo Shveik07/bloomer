@@ -10,7 +10,7 @@ import { Mail } from 'lucide-react';
 import Link from 'next/link';
 
 // Fetch campaigns for a shop
-async function getCampaigns(shopId: string) {
+async function getCampaigns(shopId: number) {
   try {
     const campaigns = await db.campaign.findMany({
       where: { shopId },

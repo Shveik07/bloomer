@@ -11,6 +11,8 @@ import EditCustomerForm from "@/components/customers/EditCustomerForm";
 import {Download} from "lucide-react";
 import CustomerFilter from "@/components/customers/CustomerFilter";
 import {Input} from "@/components/ui/input";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 
 type CustomerGroup = "VIP" | "Repeat" | "New" | "Potential";
 
@@ -24,7 +26,7 @@ interface Address {
 }
 
 interface Order {
-  id: string;
+  id: number;
   name: string;
   status: "PENDING" | "ACTIVE" | "COMPLETED" | "CANCELLED";
   notes?: string;
@@ -32,7 +34,7 @@ interface Order {
 }
 
 export interface Customer {
-  id: string;
+  id: number;
   squareId?: string;
   firstName: string;
   lastName: string;
@@ -52,14 +54,15 @@ export interface Customer {
 }
 
 export default function CustomersPage() {
+  const { t } = useTranslation();
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [loading, setLoading] = useState(false);
   const [defaultCurrency, setDefaultCurrency] = useState("USD");
   const [selectedGroups, setSelectedGroups] = useState<CustomerGroup[]>([]);
-  const [editingCustomerIds, setEditingCustomerIds] = useState<Set<string>>(
+  const [editingCustomerIds, setEditingCustomerIds] = useState<Set<number>>(
     new Set(),
   );
-  const [detailsOpen, setDetailsOpen] = useState<Set<string>>(new Set());
+  const [detailsOpen, setDetailsOpen] = useState<Set<number>>(new Set());
   const [filteredCustomers, setFilteredCustomers] = useState<Customer[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -139,8 +142,8 @@ export default function CustomersPage() {
     }
   };
 
-  const handleDelete = async (id: string) => {
-    const confirmed = confirm("Are you sure you want to delete this customer?");
+  const handleDelete = async (id: number) => {
+    const confirmed = confirm(t("customers.confirmDelete"));
     if (!confirmed) return;
 
     try {
@@ -150,12 +153,12 @@ export default function CustomersPage() {
         body: JSON.stringify({id}),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error("Failed to delete customer");
-      alert(data.message);
+      if (!res.ok) throw new Error(t("customers.error"));
+      toast.success(t("customers.customerDeleted"));
       fetchCustomers();
     } catch (err) {
       console.error(err);
-      alert("Error deleting customer.");
+      toast.error(t("customers.error"));
     }
   };
 
@@ -202,16 +205,16 @@ export default function CustomersPage() {
     <div className="p-6 space-y-6">
       {/* Header and Import/Add Buttons */}
       <div className="flex justify- gap-4">
-        <h1 className="text-2xl font-semibold mr-auto">Customers</h1>
+        <h1 className="text-2xl font-semibold mr-auto">{t("customers.title")}</h1>
         <Button onClick={handleImport} disabled={loading} className="outline">
           <Download size={20} />
-          {loading ? "Importing..." : "Import Customers"}
+          {loading ? t("common.loading") : t("customers.import")}
         </Button>
 
         <Dialog>
           <DialogTrigger asChild>
             <Button variant="default">
-              <Plus /> Add Customer
+              <Plus /> {t("customers.addCustomer")}
             </Button>
           </DialogTrigger>
           <CreateCustomerForm />
@@ -223,7 +226,7 @@ export default function CustomersPage() {
         <div className="relative w-full">
           <Search className="z-1 absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Search customers..."
+            placeholder={t("customers.search")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-10 h-11 rounded-xl border-border/50 bg-muted/50 backdrop-blur-sm focus-visible:ring-ring"
@@ -242,14 +245,12 @@ export default function CustomersPage() {
 
         <span className="text-sm text-muted-foreground mb-4">
           {loading
-            ? "Loading..."
-            : `${customers.length} Customer${
-                customers.length === 1 ? "" : "s"
-              }`}
+            ? t("common.loading")
+            : `${customers.length} ${customers.length === 1 ? t("customers.customer") : t("customers.customers")}`}
         </span>
       </div>
 
-      {customers.length === 0 && !loading && <p>No customers found.</p>}
+      {customers.length === 0 && !loading && <p>{t("customers.noCustomers")}</p>}
 
       {/* Customer Cards */}
       {filteredCustomers.map((customer) => {
@@ -298,13 +299,13 @@ export default function CustomersPage() {
                   <CardContent>
                     <div className="flex flex-wrap gap-6 text-gray-300 text-sm md:text-base">
                       <div className="min-w-[150px]">
-                        <strong>Email:</strong> {customer.email || "-"}
+                        <strong>{t("customers.email")}:</strong> {customer.email || "-"}
                       </div>
                       <div className="min-w-[150px]">
-                        <strong>Phone:</strong> {customer.phoneNumber || "-"}
+                        <strong>{t("customers.phone")}:</strong> {customer.phoneNumber || "-"}
                       </div>
                       <div className="min-w-[150px]">
-                        <strong>Addresses:</strong>{" "}
+                        <strong>{t("customers.addresses")}:</strong>{" "}
                         {customer.addresses && customer.addresses.length > 0
                           ? customer.addresses
                               .map((addr) =>
@@ -330,15 +331,15 @@ export default function CustomersPage() {
                 <div className="flex justify-between items-center gap-6 self-stretch">
                   <div className="flex justify-between items-center gap-6">
                     {[
-                      {label: "Orders", value: customer.orderCount ?? 0},
+                      {label: t("customers.orders"), value: customer.orderCount ?? 0},
                       {
-                        label: "Spend",
+                        label: t("customers.spent"),
                         value: new Intl.NumberFormat("ru-RU", {
                           style: "currency",
                           currency: defaultCurrency,
                         }).format(customer.spendAmount ?? 0),
                       },
-                      {label: "Occasions", value: customer.occasionsCount ?? 0},
+                      {label: t("customers.occasions"), value: customer.occasionsCount ?? 0},
                     ].map((stat, i) => (
                       <div key={i} className="flex flex-col items-center gap-4">
                         <span className="text-lg font-semibold text-white">
@@ -361,7 +362,7 @@ export default function CustomersPage() {
                         setDetailsOpen(newSet);
                       }}
                       className="p-2 rounded border border-gray-400 hover:bg-gray-200 bg-transparent cursor-pointer">
-                      View Details
+                      {t("common.viewDetails")}
                     </button>
 
                     <button
@@ -373,7 +374,7 @@ export default function CustomersPage() {
                         setEditingCustomerIds(newSet);
                       }}
                       className="p-2 rounded border border-gray-400 hover:bg-blue-200 bg-transparent cursor-pointer">
-                      Edit
+                      {t("customers.edit")}
                     </button>
 
                     <button
@@ -391,22 +392,22 @@ export default function CustomersPage() {
               <div className="mt-4 border-t pt-4 text-sm text-gray-300 space-y-2">
                 {customer.additionalNote ? (
                   <div>
-                    <strong>Notes:</strong> {customer.additionalNote}
+                    <strong>{t("customers.notes")}:</strong> {customer.additionalNote}
                   </div>
                 ) : (
-                  <div>No notes available</div>
+                  <div>{t("customers.noNotesAvailable")}</div>
                 )}
 
                 {customer.orders?.length ? (
                   <div>
-                    <strong>Orders:</strong>
+                    <strong>{t("customers.orders")}:</strong>
                     <ul className="mt-1 space-y-2">
                       {customer.orders.map((order) => (
                         <li
                           key={order.id}
                           className="flex flex-col border border-gray-700 rounded-lg p-2">
                           <div className="flex justify-between items-center">
-                            <span>Order #{order.id}</span>
+                            <span>{t("orders.order")} #{order.id}</span>
                             <span
                               className={`px-2 py-0.5 rounded text-xs font-medium ${
                                 order.status === "COMPLETED"
@@ -422,7 +423,7 @@ export default function CustomersPage() {
                           </div>
                           {order.notes && (
                             <div className="mt-1 text-sm text-gray-400">
-                              <strong>Notes:</strong> {order.notes}
+                              <strong>{t("customers.notes")}:</strong> {order.notes}
                             </div>
                           )}
                         </li>
@@ -430,7 +431,7 @@ export default function CustomersPage() {
                     </ul>
                   </div>
                 ) : (
-                  <div>No orders available</div>
+                  <div>{t("orders.noOrders")}</div>
                 )}
               </div>
             )}

@@ -15,7 +15,7 @@ import {Button} from "@/components/ui/button";
 import {useRouter} from "next/navigation";
 
 type AudienceCardProps = {
-  id?: string;
+  id?: number;
   name: string;
   description: string;
 
@@ -32,7 +32,7 @@ type AudienceCardProps = {
   //bulk delete
   selectable?: boolean; // show checkbox only in delete mode
   selected?: boolean;   // whether this card is selected
-  onSelect?: (id: string) => void; 
+  onSelect?: (id: number) => void;
 };
 
 export default function AudienceCard({

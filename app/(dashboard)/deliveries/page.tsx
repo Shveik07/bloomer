@@ -10,6 +10,7 @@ declare global {
 }
 
 import { useEffect, useState, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import {
   Select,
@@ -311,6 +312,7 @@ const DARK_MODE_MAP_STYLES: google.maps.MapTypeStyle[] = [
 ];
 
 export default function DeliveriesPage() {
+  const { t } = useTranslation();
   const [deliveries, setDeliveries] = useState<Delivery[]>(MOCK_DELIVERIES);
   const [selectedDate, setSelectedDate] = useState<string>("today");
   const [map, setMap] = useState<google.maps.Map | null>(null);
@@ -508,16 +510,16 @@ export default function DeliveriesPage() {
             </div>
             <div>
               <div className="text-xs font-medium text-muted-foreground mb-1">
-                Viewing
+                {t('deliveries.viewing')}
               </div>
               <Select value={selectedDate} onValueChange={setSelectedDate}>
                 <SelectTrigger className="w-[160px] h-8">
-                  <SelectValue placeholder="Select date" />
+                  <SelectValue placeholder={t('deliveries.selectDate')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="yesterday">Yesterday</SelectItem>
-                  <SelectItem value="today">Today</SelectItem>
-                  <SelectItem value="tomorrow">Tomorrow</SelectItem>
+                  <SelectItem value="yesterday">{t('deliveries.yesterday')}</SelectItem>
+                  <SelectItem value="today">{t('deliveries.today')}</SelectItem>
+                  <SelectItem value="tomorrow">{t('deliveries.tomorrow')}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -526,10 +528,10 @@ export default function DeliveriesPage() {
           {/* Status Badges - Grouped */}
           <div className="flex items-start gap-2">
             <Badge variant="info" className="px-3 py-1 font-medium">
-              {pendingCount} Pending
+              {pendingCount} {t('deliveries.pending')}
             </Badge>
             <Badge variant="success" className="px-3 py-1 font-medium">
-              {completedCount} Completed
+              {completedCount} {t('deliveries.completed')}
             </Badge>
           </div>
         </div>

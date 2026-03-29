@@ -19,7 +19,7 @@ export async function GET(
     const { id } = await params;
 
     const campaign = await db.campaign.findUnique({
-      where: { id },
+      where: { id: Number(id) },
       select: {
         id: true,
         campaignName: true,
@@ -45,7 +45,7 @@ export async function GET(
     }
 
     const recipients = await db.campaignRecipient.findMany({
-      where: { campaignId: id },
+      where: { campaignId: Number(id) },
       select: {
         status: true,
         sentAt: true,

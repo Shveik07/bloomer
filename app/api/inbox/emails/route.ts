@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getCurrentUser } from "@/actions/getCurrentUser";
 import db from "@/lib/prisma";
 
-async function refreshGmailToken(userId: string, refreshToken: string) {
+async function refreshGmailToken(userId: number, refreshToken: string) {
   const clientId = process.env.GOOGLE_CLIENT_ID;
   const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
 
@@ -42,7 +42,7 @@ async function refreshGmailToken(userId: string, refreshToken: string) {
   return tokens.access_token;
 }
 
-async function refreshOutlookToken(userId: string, refreshToken: string) {
+async function refreshOutlookToken(userId: number, refreshToken: string) {
   const clientId = process.env.MICROSOFT_CLIENT_ID;
   const clientSecret = process.env.MICROSOFT_CLIENT_SECRET;
 

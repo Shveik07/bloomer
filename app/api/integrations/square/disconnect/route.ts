@@ -50,7 +50,7 @@ export async function POST() {
     await createAuditLog({
       action: "SHOP_DISCONNECT",
       userId: user.id,
-      targetId: integration.id,
+      targetId: String(integration.id),
       targetType: "SquareIntegration",
       metadata: { merchantId: integration.merchantId },
     });

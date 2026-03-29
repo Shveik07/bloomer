@@ -14,7 +14,7 @@ function getTargetDate(daysFromNow: number): Date {
  * Uses birthMonth and birthDay fields
  */
 export async function getCustomersForBirthdayTrigger(
-  shopId: string,
+  shopId: number,
   daysFromNow: number
 ) {
   const targetDate = getTargetDate(daysFromNow);
@@ -43,7 +43,7 @@ export async function getCustomersForBirthdayTrigger(
  * Checks the most recent order date
  */
 export async function getCustomersForInactiveTrigger(
-  shopId: string,
+  shopId: number,
   daysInactive: number
 ) {
   const cutoffDate = new Date();
@@ -86,7 +86,7 @@ export async function getCustomersForInactiveTrigger(
  * Get customers created X days ago (for new customer welcome emails)
  */
 export async function getCustomersForNewCustomerTrigger(
-  shopId: string,
+  shopId: number,
   daysAgo: number
 ) {
   const targetDate = new Date();
@@ -124,7 +124,7 @@ export async function getCustomersForNewCustomerTrigger(
  * Uses targetMonth/targetDay so it works every year
  */
 export async function getCustomersForHolidayTrigger(
-  shopId: string,
+  shopId: number,
   targetMonth: number,
   targetDay: number,
   daysBefore: number
@@ -168,9 +168,9 @@ export async function getCustomersForHolidayTrigger(
  * Filter customers by audience membership
  */
 export async function filterByAudience(
-  customers: Array<{ id: string; firstName: string; lastName: string; email: string }>,
-  audienceId: string | null
-): Promise<Array<{ id: string; firstName: string; lastName: string; email: string }>> {
+  customers: Array<{ id: number; firstName: string; lastName: string; email: string }>,
+  audienceId: number | null
+): Promise<Array<{ id: number; firstName: string; lastName: string; email: string }>> {
   if (!audienceId) {
     return customers;
   }
@@ -193,9 +193,9 @@ export async function filterByAudience(
  * Used to prevent duplicate sends
  */
 export async function getAlreadySentCustomerIds(
-  automationId: string,
+  automationId: number,
   triggerType: string
-): Promise<Set<string>> {
+): Promise<Set<number>> {
   let since: Date;
 
   switch (triggerType) {

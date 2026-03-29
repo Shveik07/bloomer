@@ -8,7 +8,8 @@ export async function PUT(
   req: NextRequest,
   {params}: {params: Promise<{eventId: string}>},
 ) {
-  const {eventId} = await params;
+  const {eventId: eventIdStr} = await params;
+  const eventId = Number(eventIdStr);
 
   try {
     const user = await getCurrentUser();
@@ -25,7 +26,7 @@ export async function PUT(
     if (activeShopId) {
       shop = await db.shop.findFirst({
         where: {
-          id: activeShopId,
+          id: Number(activeShopId),
           userId: user.id, // Security: ensure shop belongs to authenticated user
         },
       });
@@ -77,7 +78,8 @@ export async function DELETE(
   _req: NextRequest,
   {params}: {params: Promise<{eventId: string}>},
 ) {
-  const {eventId} = await params;
+  const {eventId: eventIdStr} = await params;
+  const eventId = Number(eventIdStr);
 
   try {
     const user = await getCurrentUser();
@@ -94,7 +96,7 @@ export async function DELETE(
     if (activeShopId) {
       shop = await db.shop.findFirst({
         where: {
-          id: activeShopId,
+          id: Number(activeShopId),
           userId: user.id, // Security: ensure shop belongs to authenticated user
         },
       });

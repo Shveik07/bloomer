@@ -11,14 +11,14 @@ import {
 } from "@/lib/automation-triggers";
 
 type Customer = {
-  id: string;
+  id: number;
   firstName: string;
   lastName: string;
   email: string;
 };
 
 type AutomationResult = {
-  automationId: string;
+  automationId: number;
   automationName: string;
   triggerType: string;
   customersMatched: number;
@@ -26,7 +26,7 @@ type AutomationResult = {
   emailsSent: number;
   emailsFailed: number;
   customers: Array<{
-    id: string;
+    id: number;
     email: string;
     status: "sent" | "failed" | "skipped";
     error?: string;
@@ -34,7 +34,7 @@ type AutomationResult = {
 };
 
 type ProcessResult = {
-  shopId: string;
+  shopId: number;
   shopName: string;
   automationsProcessed: number;
   totalEmailsSent: number;
@@ -46,8 +46,8 @@ type ProcessResult = {
  * Process all active automations for a shop
  */
 export async function processAutomationsForShop(
-  shopId: string,
-  options: { dryRun?: boolean; automationId?: string } = {}
+  shopId: number,
+  options: { dryRun?: boolean; automationId?: number } = {}
 ): Promise<ProcessResult> {
   const { dryRun = false, automationId } = options;
 
@@ -61,7 +61,7 @@ export async function processAutomationsForShop(
   }
 
   // Get active automations (or a specific one for testing)
-  const whereClause: { shopId: string; status: string; id?: string } = {
+  const whereClause: { shopId: number; status: string; id?: number } = {
     shopId,
     status: "active",
   };
@@ -100,18 +100,18 @@ export async function processAutomationsForShop(
  */
 async function processAutomation(
   automation: {
-    id: string;
+    id: number;
     name: string;
     triggerType: string;
     timing: number;
     actionType: string;
     emailSubject: string | null;
     emailBody: string | null;
-    audienceId: string | null;
+    audienceId: number | null;
     targetDate: Date | null;
     targetMonth: number | null;
     targetDay: number | null;
-    shopId: string;
+    shopId: number;
   },
   shopName: string,
   dryRun: boolean

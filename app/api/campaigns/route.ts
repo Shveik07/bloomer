@@ -133,7 +133,7 @@ export async function POST(req: NextRequest) {
       ? await db.customer.findMany({
           where: {
             shopId: shopId,
-            id: { in: targetAudience.customerIds },
+            id: { in: targetAudience.customerIds.map(Number) },
           },
           select: {
             id: true,

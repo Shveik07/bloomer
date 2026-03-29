@@ -25,7 +25,7 @@ import { FormControl, FormField, FormItem, FormLabel } from "@/components/ui/for
 import { Users } from 'lucide-react';
 
 type Audience = {
-    id: string;
+    id: number;
     name: string;
     description?: string | null;
 };
@@ -42,10 +42,10 @@ const automationFormSchema = z.object({
     category: z.string().optional(), // Auto-set from trigger
     triggerType: z.string().min(1, "Select a trigger event"),
     timing: z.string().min(1, "Select when to send"),
-    audienceId: z.string().optional(), // Optional audience filter
+    audienceId: z.number().optional(), // Optional audience filter
     messageTemplate: z.string().min(1, "Select an email template"),
     emailSubject: z.string().optional(),
-    couponId: z.string().optional(),
+    couponId: z.number().optional(),
     emailBody: z.string().optional(),
     activateImmediately: z.boolean(),
 });
@@ -71,7 +71,7 @@ export function CreateAutomationModal({ isOpen, onClose, onSuccess }: CreateAuto
                         const shopsRes = await fetch('/api/shop');
                         if (shopsRes.ok) {
                             const shops = await shopsRes.json();
-                            const activeShop = shops.find((s: { id: string }) => s.id === activeShopId);
+                            const activeShop = shops.find((s: { id: number }) => s.id === activeShopId);
                             if (activeShop) {
                                 setShopName(activeShop.name);
                             }
@@ -109,10 +109,10 @@ export function CreateAutomationModal({ isOpen, onClose, onSuccess }: CreateAuto
             category: "",
             triggerType: "",
             timing: "",
-            audienceId: "",
+            audienceId: undefined,
             messageTemplate: "",
             emailSubject: "",
-            couponId: "",
+            couponId: undefined,
             emailBody: "",
             activateImmediately: true,
         },
@@ -122,7 +122,7 @@ export function CreateAutomationModal({ isOpen, onClose, onSuccess }: CreateAuto
     const formData = form.watch();
 
     // Get selected coupon for preview
-    const selectedCoupon = coupons.find(c => c.id === formData.couponId) || null;
+    const selectedCoupon = coupons.find(c => c.id === (formData.couponId ? Number(formData.couponId) : undefined)) || null;
 
     // This function will be called when form is submitted
     const onSubmit = async (data: AutomationFormData) => {
@@ -192,8 +192,8 @@ export function CreateAutomationModal({ isOpen, onClose, onSuccess }: CreateAuto
                                             Target Audience
                                         </FormLabel>
                                         <Select
-                                            onValueChange={(value) => field.onChange(value === "all" ? "" : value)}
-                                            value={field.value || "all"}
+                                            onValueChange={(value) => field.onChange(value === "all" ? undefined : Number(value))}
+                                            value={field.value ? String(field.value) : "all"}
                                         >
                                             <FormControl>
                                                 <SelectTrigger>
@@ -203,7 +203,7 @@ export function CreateAutomationModal({ isOpen, onClose, onSuccess }: CreateAuto
                                             <SelectContent>
                                                 <SelectItem value="all">All Customers</SelectItem>
                                                 {audiences.map((audience) => (
-                                                    <SelectItem key={audience.id} value={audience.id}>
+                                                    <SelectItem key={audience.id} value={String(audience.id)}>
                                                         {audience.name}
                                                     </SelectItem>
                                                 ))}

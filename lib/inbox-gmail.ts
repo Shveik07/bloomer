@@ -1,6 +1,6 @@
 import db from "@/lib/prisma";
 
-export async function getGmailAccessToken(userId: string): Promise<string> {
+export async function getGmailAccessToken(userId: number): Promise<string> {
   const integration = await (db as any).emailIntegration.findUnique({
     where: { userId_platform: { userId, platform: "gmail" } },
   });

@@ -22,20 +22,20 @@ import {
 import { Button } from '@/components/ui/button';
 
 interface CampaignRow {
-  id: string;
+  id: number;
   campaignName: string;
   status: "Failed" | "Draft" | "Scheduled" | "Sent";
   sentAt: string | null;
   createdAt: string;
   audience: {
-    id: string;
+    id: number;
     name: string;
   } | null;
 }
 
 interface CampaignsTableProps {
   campaigns: CampaignRow[];
-  onCampaignDeleted?: (campaignId: string) => void | Promise<void>;
+  onCampaignDeleted?: (campaignId: number) => void | Promise<void>;
 }
 
 export default function CampaignsTable({ campaigns, onCampaignDeleted }: CampaignsTableProps) {

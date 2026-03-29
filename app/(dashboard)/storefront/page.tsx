@@ -12,7 +12,7 @@ import Link from 'next/link';
 export const dynamic = 'force-dynamic';
 
 export interface Product {
-  id: string;
+  id: number;
   name: string;
   retailPrice: number;
   costPrice: number;
@@ -43,7 +43,7 @@ async function getProducts(): Promise<{
     if (activeShopId) {
       shop = await db.shop.findFirst({
         where: {
-          id: activeShopId,
+          id: Number(activeShopId),
           userId: user.id
         }
       });
@@ -115,9 +115,9 @@ export default async function StorefrontPage() {
               <div className="mx-auto mb-4 h-12 w-12 rounded-full bg-muted flex items-center justify-center">
                 <Package className="h-6 w-6 text-muted-foreground" />
               </div>
-              <CardTitle className="text-2xl">Sign In Required</CardTitle>
+              <CardTitle className="text-2xl">Требуется вход</CardTitle>
               <CardDescription>
-                Please sign in to view and manage your inventory.
+                Пожалуйста, войдите, чтобы просматривать и управлять вашим инвентарем.
               </CardDescription>
             </CardHeader>
             <CardContent className="text-center">
@@ -125,7 +125,7 @@ export default async function StorefrontPage() {
                 href="/sign-in"
                 className="inline-flex items-center justify-center rounded-md text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2"
               >
-                Sign In
+                Войти
               </a>
             </CardContent>
           </Card>
@@ -143,14 +143,14 @@ export default async function StorefrontPage() {
               <div className="mx-auto mb-2 rounded-xl p-3 bg-muted w-fit">
                 <Package className="h-6 w-6 text-muted-foreground" />
               </div>
-              <CardTitle className="text-xl">No Shop Found</CardTitle>
+              <CardTitle className="text-xl">Магазин не найден</CardTitle>
               <CardDescription>
-                You need to create a shop before you can add products to your inventory.
+                Вам нужно создать магазин, прежде чем вы сможете добавлять товары в ваш инвентарь.
               </CardDescription>
             </CardHeader>
             <CardContent className="text-center">
               <Button asChild>
-                <Link href="/shop/create">Create Your Shop</Link>
+                <Link href="/shop/create">Создать магазин</Link>
               </Button>
             </CardContent>
           </Card>
@@ -161,32 +161,32 @@ export default async function StorefrontPage() {
 
   const statCards = [
     {
-      title: "Total Products",
+      title: "Всего товаров",
       value: stats.totalProducts,
-      subtitle: "Active products",
+      subtitle: "Активные товары",
       icon: Package,
     },
     {
-      title: "Total Inventory",
+      title: "Общий инвентарь",
       value: stats.totalInventory.toLocaleString(),
-      subtitle: "Items in stock",
+      subtitle: "Товаров в наличии",
       icon: TrendingUp,
     },
     {
-      title: "Inventory Value",
-      value: `$${stats.totalValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
-      subtitle: "Total retail value",
+      title: "Стоимость инвентаря",
+      value: `${stats.totalValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+      subtitle: "Общая розничная стоимость",
       icon: DollarSign,
     },
     {
-      title: "Stock Alerts",
+      title: "Предупреждения о запасах",
       value: stats.lowStock + stats.outOfStock,
       subtitle:
         stats.lowStock === 0 && stats.outOfStock === 0
-          ? "All stocked"
+          ? "Все в наличии"
           : [
-              stats.lowStock > 0 ? `${stats.lowStock} low` : "",
-              stats.outOfStock > 0 ? `${stats.outOfStock} out` : "",
+              stats.lowStock > 0 ? `${stats.lowStock} заканчивается` : "",
+              stats.outOfStock > 0 ? `${stats.outOfStock} нет в наличии` : "",
             ]
               .filter(Boolean)
               .join(", "),
@@ -199,9 +199,9 @@ export default async function StorefrontPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Storefront</h1>
+          <h1 className="text-2xl font-bold tracking-tight">Витрина</h1>
           <p className="text-sm text-muted-foreground mt-1">
-            Manage your shop&apos;s products and inventory
+            Управление товарами и инвентарем вашего магазина
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -244,12 +244,12 @@ export default async function StorefrontPage() {
           <AlertCircle className="h-5 w-5 text-amber-600 dark:text-amber-400 mt-0.5 shrink-0" />
           <p className="text-sm text-amber-800 dark:text-amber-300">
             {stats.outOfStock > 0 && (
-              <>You have <span className="font-semibold">{stats.outOfStock}</span> product{stats.outOfStock > 1 ? 's' : ''} out of stock. </>
+              <>У вас есть <span className="font-semibold">{stats.outOfStock}</span> товар{stats.outOfStock > 1 ? 'а' : ''}, которых нет в наличии. </>
             )}
             {stats.lowStock > 0 && (
-              <>You have <span className="font-semibold">{stats.lowStock}</span> product{stats.lowStock > 1 ? 's' : ''} with low inventory. </>
+              <>У вас есть <span className="font-semibold">{stats.lowStock}</span> товар{stats.lowStock > 1 ? 'а' : ''} с низким запасом. </>
             )}
-            Consider restocking soon.
+            Рассмотрите возможность скорого пополнения запасов.
           </p>
         </div>
       )}
@@ -263,13 +263,13 @@ export default async function StorefrontPage() {
             </div>
             <div>
               <div className="flex items-center gap-3">
-                <CardTitle>Products</CardTitle>
+                <CardTitle>Товары</CardTitle>
                 <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-muted text-muted-foreground ring-border">
                   {products.length}
                 </span>
               </div>
               <CardDescription>
-                Manage your inventory and track stock levels
+                Управление инвентарем и отслеживание запасов
               </CardDescription>
             </div>
           </div>

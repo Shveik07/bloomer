@@ -22,7 +22,7 @@ export async function GET(
     if (activeShopId) {
       shop = await db.shop.findFirst({
         where: {
-          id: activeShopId,
+          id: Number(activeShopId),
           userId: user.id,
         },
       });
@@ -40,7 +40,7 @@ export async function GET(
 
     const audience = await db.audience.findFirst({
       where: {
-        id: audienceId,
+        id: Number(audienceId),
         shopId: shop.id,
         userId: user.id,
       },

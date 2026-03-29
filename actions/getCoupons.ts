@@ -69,7 +69,7 @@ export async function getUserCoupons() {
   }
 }
 
-export async function updateCoupon(id: string, formData: FormData) {
+export async function updateCoupon(id: number, formData: FormData) {
   try {
     const user = await getCurrentUser();
     if (!user) {
@@ -107,7 +107,7 @@ export async function updateCoupon(id: string, formData: FormData) {
   }
 }
 
-export async function deleteCoupon(id: string) {
+export async function deleteCoupon(id: number) {
   try {
     const user = await getCurrentUser();
     if (!user) {

@@ -21,7 +21,7 @@ export async function GET() {
     if (activeShopId) {
       shop = await db.shop.findFirst({
         where: {
-          id: activeShopId,
+          id: Number(activeShopId),
           userId: user.id, // Security: ensure shop belongs to authenticated user
         },
       });
@@ -53,7 +53,7 @@ export async function GET() {
     const customers =
       allCustomerIds.length > 0
         ? await db.customer.findMany({
-          where: { id: { in: allCustomerIds } },
+          where: { id: { in: allCustomerIds.map(Number) } },
           select: {
             id: true,
             createdAt: true,
@@ -73,7 +73,7 @@ export async function GET() {
       audiences.map(async (aud) => {
         // remove undefined safely
         const definedCustomers = (aud.customerIds || [])
-          .map((id) => customerMap.get(id))
+          .map((id) => customerMap.get(Number(id)))
           .filter((c): c is NonNullable<typeof c> => Boolean(c));
 
         const customerCount = definedCustomers.length;
@@ -153,7 +153,7 @@ export async function POST(req: Request) {
     if (activeShopId) {
       shop = await db.shop.findFirst({
         where: {
-          id: activeShopId,
+          id: Number(activeShopId),
           userId: user.id, // Security: ensure shop belongs to authenticated user
         },
       });
@@ -229,7 +229,7 @@ export async function DELETE(req: Request) {
     if (activeShopId) {
       shop = await db.shop.findFirst({
         where: {
-          id: activeShopId,
+          id: Number(activeShopId),
           userId: user.id, // Security: ensure shop belongs to authenticated user
         },
       });
@@ -267,7 +267,7 @@ export async function DELETE(req: Request) {
           { status: 404 },
         );
       }
-      await db.audience.delete({ where: { id } });
+      await db.audience.delete({ where: { id: Number(id) } });
       return NextResponse.json(
         { message: "Audience deleted successfully!" },
         { status: 200 },
